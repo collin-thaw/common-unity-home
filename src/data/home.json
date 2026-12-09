@@ -1,0 +1,91 @@
+{
+  "site": {
+    "name": "Common Unity",
+    "domain": "wearecommonunity.com",
+    "stewardPubkyKey": "mxd5aef8nca6917cpdtbtzqmp7xrwswr9meqzshf6pcau6iquzto"
+  },
+  "hero": {
+    "eyebrow": "Held in Common",
+    "headline": "Welcome Home.",
+    "subhead": "Common Unity is the living pulse of our neighborhood—one shared gathering ground for local food, real craft, nature, story, dance, and play, where everyone walks in like family.",
+    "primaryCtaLabel": "Explore the Common Network",
+    "primaryCtaUrl": "https://commonnetwork.netlify.app"
+  },
+  "whyWeGather": {
+    "heading": "Why We Gather",
+    "body": "From the first fires to the front porch, people have always had a place to gather, eat, tell stories, and feel like family. Laugh with strangers, make something with your own hands, and linger long after you planned to leave.",
+    "lighthousePrefix": "We call the cafés, farms, studios, porches, and people keeping that warmth glowing",
+    "lighthouseTerm": "Lighthouses",
+    "lighthouseSuffix": "—lighting our path back home to each other."
+  },
+  "livingMoments": {
+    "heading": "What You Feel When You Walk In",
+    "subtitle": "The Six Living Moments",
+    "moments": [
+      {
+        "id": "family",
+        "title": "Family",
+        "description": "Kids laughing beside grandparents, names remembered at the door, and a warm seat waiting for you."
+      },
+      {
+        "id": "neighbors",
+        "title": "Neighbors",
+        "description": "Kinship with everyone who shares this place—people, trees, pollinators, rivers, and paws alike."
+      },
+      {
+        "id": "rooted",
+        "title": "Rooted",
+        "description": "Grown in local soil, shaped by local hands, and poured right back into the town we love."
+      },
+      {
+        "id": "heart",
+        "title": "Heart",
+        "description": "Tended by real people who show up out of genuine care and love for the folks they serve."
+      },
+      {
+        "id": "fun",
+        "title": "Fun",
+        "description": "Pure inner-child play, live music, paint on your hands, and staying an hour longer than you planned."
+      },
+      {
+        "id": "flourish",
+        "title": "Flourish",
+        "description": "Artists, farmers, makers, and dreamers thriving together, richly sustained by the community they nourish."
+      }
+    ],
+    "closingPrefix": "Six expressions, one living heart:",
+    "closingHighlight": "you already belong here."
+  },
+  "commonFund": {
+    "heading": "The Common Fund",
+    "lead": "A living basket held in common—tended together so abundance circulates right where we live.",
+    "body": "The Common Fund gathers financial care, open seats at community tables and workshops, shared tools, gardens, skills, open land, and homes gifted into enduring neighborhood sanctuaries. Every contribution keeps the porch light glowing for generations to come.",
+    "pillars": [
+      "Financial care & open seats at every gathering",
+      "Shared tools, gardens, kitchens, and living skills",
+      "Open land and homes tended in enduring stewardship"
+    ],
+    "tourLinkLabel": "Walk through what a shared neighborhood sanctuary looks like →",
+    "tourLinkPath": "/tour",
+    "legacyPrompt": "Have a home or land with a story? Leave a light on.",
+    "legacyModal": {
+      "heading": "Leave a Light On",
+      "paragraphs": [
+        "Every Light House begins as a beloved home or piece of land. Common Unity receives homes and open land through enduring stewardship from neighbors who love their town and want their place to keep welcoming people in.",
+        "That gift can unfold as part of a legacy, or begin while you are still living there—dreaming together what your neighborhood sanctuary becomes so the house is already full of warmth and life before its doors open wide.",
+        "This is how land returns to the commons: gently, one home at a time, tended together and held in common. If this stirs something in you, let's sit down and talk."
+      ]
+    }
+  },
+  "comeIn": {
+    "heading": "Come In",
+    "body": "If any of this stirs something in you, I'd love to hear from you. Questions, ideas, offers of help, or just a hello.",
+    "name": "Collin Thaw",
+    "email": "collinthaw@gmail.com",
+    "phone": "203-536-7075"
+  },
+  "footer": {
+    "whisper": "Come as you are. Make something (k)new. Step into the season. Gather with your neighbors. Held in common.",
+    "studioLinkLabel": "Steward Studio"
+  }
+}

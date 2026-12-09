@@ -1,0 +1,18 @@
+services:
+  common-unity-home:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: ghcr.io/collin-thaw/common-unity-home:latest
+    container_name: common-unity-home
+    ports:
+      - "8080:80"
+    restart: unless-stopped
+    networks:
+      - common-network
+
+# Shared Docker bridge network ready for pairing with The Common Network PWA
+networks:
+  common-network:
+    name: common-network
+    driver: bridge

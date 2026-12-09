@@ -1,0 +1,35 @@
+# FluxCloud serves TLS/HTTPS at its built-in edge router and forwards HTTP traffic to port 80.
+:80 {
+	root * /srv
+	encode zstd gzip
+
+	# Long-lived caching for hashed Vite bundles and Virtual Tour photography
+	@hashedAssets {
+		path /assets/*
+	}
+	header @hashedAssets Cache-Control "public, max-age=31536000, immutable"
+
+	@tourMedia {
+		path /tour/* /brand/*
+	}
+	header @tourMedia Cache-Control "public, max-age=604800, stale-while-revalidate=86400"
+
+	# SPA fallback so /, /tour, and /studio/ resolve cleanly
+	try_files {path} {path}/ /index.html
+	file_server
+}
+
+# ---------------------------------------------------------------------------
+# Standalone HTTPS configuration (for Akash, Umbrel Home, or a direct VPS):
+# Replace the :80 block above with the block below to enable automatic TLS.
+# ---------------------------------------------------------------------------
+# wearecommonunity.com, www.wearecommonunity.com {
+# 	root * /srv
+# 	encode zstd gzip
+# 	@hashedAssets path /assets/*
+# 	header @hashedAssets Cache-Control "public, max-age=31536000, immutable"
+# 	@tourMedia path /tour/* /brand/*
+# 	header @tourMedia Cache-Control "public, max-age=604800, stale-while-revalidate=86400"
+# 	try_files {path} {path}/ /index.html
+# 	file_server
+# }

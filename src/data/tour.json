@@ -1,0 +1,668 @@
+{
+  "version": 2,
+  "site": {
+    "title": "Common Unity",
+    "labels": {
+      "one": "story",
+      "many": "stories",
+      "verb": "explored"
+    },
+    "opener": {
+      "eyebrow": "Virtual Sanctuary Walk",
+      "lines": [
+        "Common Unity",
+        "A place for all of us.",
+        "Homes in the heart of town, held in common and tended together. Places where neighbors of every age gather to eat, create, play, celebrate, and care for one another."
+      ],
+      "cta": "Step onto the Porch"
+    },
+    "contact": {
+      "button": "Come In",
+      "heading": "Come in.",
+      "body": "If any of this stirs something in you, I'd love to hear from you. Questions, ideas, offers of help, or just a hello.",
+      "name": "Collin Thaw",
+      "phone": "203-536-7075",
+      "email": "collinthaw@gmail.com"
+    },
+    "legacy": {
+      "link": "Have a home or land with a story? Leave a light on.",
+      "heading": "Leave a light on",
+      "body": "Every Light House begins as someone's cherished home. Common Unity receives homes through enduring stewardship from people who love their town and want their home to keep welcoming neighbors in.\n\nThat can unfold as part of your legacy, or begin while you're still living there. Either way, we dream up together what your Light House becomes, so the house is already full of that spirit before it opens its doors.\n\nThis is how land returns to the commons: gently, one home at a time, held in common. If this speaks to you, let's talk."
+    }
+  },
+  "rooms": [
+    {
+      "id": "yard",
+      "type": "image",
+      "kicker": "Front yard",
+      "name": "The Light House",
+      "intro": "Every Light House begins as a loved home, now open to everyone. Tap the glowing stories to see what's unfolding, then head up the porch steps.",
+      "image": "/tour/yard.jpg",
+      "imageNight": "",
+      "focus": { "x": 55, "y": 60 },
+      "spots": [
+        {
+          "id": "y-garden",
+          "x": 16,
+          "y": 75,
+          "title": "Hands in the soil",
+          "body": "A Saturday herb class in the front beds. Kids plant basil beside the grown-ups who'll help them cook it later, learning together how to grow fresh food right in the neighborhood.",
+          "tag": "Common Nature",
+          "time": "both"
+        },
+        {
+          "id": "y-bees",
+          "x": 5,
+          "y": 86,
+          "title": "A hotel for the bees",
+          "body": "The bee hotel, sunflowers, and wild corners are living habitat. The yard is planted for pollinators and birds too, because a commons welcomes every neighbor.",
+          "tag": "Common Nature",
+          "time": "both"
+        },
+        {
+          "id": "y-kids",
+          "x": 37,
+          "y": 86,
+          "title": "Room to run",
+          "body": "Kids roam between the garden, the porch, and the fire pit while the grown-ups around them keep a warm eye out—raising children together as a neighborhood.",
+          "tag": "Common Play",
+          "time": "both"
+        },
+        {
+          "id": "y-elders",
+          "x": 49,
+          "y": 76,
+          "title": "Every age, together",
+          "body": "Elders and little ones share this space on purpose. Grandparents find new grandchildren nearby, and young parents find welcoming hands right alongside them.",
+          "tag": "GENtle Care",
+          "time": "both"
+        },
+        {
+          "id": "y-mural",
+          "x": 47,
+          "y": 25,
+          "title": "A living mural",
+          "body": "The house is painted by the community, and every year more gets added. Kids paint the lower walls and local artists paint the upper ones, turning the whole building into a living story of the people who made it.",
+          "tag": "Common Creations",
+          "time": "both"
+        },
+        {
+          "id": "y-porch",
+          "x": 56,
+          "y": 64,
+          "title": "The front porch",
+          "body": "Rocking chairs, a hammock, a laptop, a cup of tea. Come to the porch to work, read, rest, or wave to whoever walks by—every seat is open and welcoming.",
+          "tag": "Common Grounds",
+          "time": "both"
+        },
+        {
+          "id": "y-fire",
+          "x": 84,
+          "y": 78,
+          "title": "Around the fire pit",
+          "body": "Stories, songs, and conversations that linger well into the evening. Fire is the oldest gathering place there is, and every Light House keeps one glowing.",
+          "tag": "Common Hearth",
+          "time": "both"
+        },
+        {
+          "id": "y-greenhouse",
+          "x": 86,
+          "y": 54,
+          "title": "The greenhouse",
+          "body": "Out back, a sunlit greenhouse grows food year-round for the kitchen. You'll walk through it later in the tour.",
+          "tag": "Common Nature",
+          "time": "both"
+        }
+      ],
+      "doors": [
+        {
+          "id": "y-door",
+          "x": 61.5,
+          "y": 57,
+          "label": "Step inside",
+          "to": "grounds",
+          "time": "both"
+        }
+      ]
+    },
+    {
+      "id": "grounds",
+      "type": "image",
+      "kicker": "The café & hearth",
+      "name": "Common Grounds",
+      "intro": "The front room is a café built around a fireplace. Come for the coffee and stay for the people.",
+      "image": "/tour/grounds.jpg",
+      "imageNight": "",
+      "focus": { "x": 50, "y": 60 },
+      "spots": [
+        {
+          "id": "g-hearth",
+          "x": 46,
+          "y": 64,
+          "title": "The hearth",
+          "body": "The fireplace anchors the room, and the handprints on the chimney belong to the neighbors who built it. On crisp evenings, elders tell stories here while everyone settles onto cushions on the floor.",
+          "tag": "Common Hearth",
+          "time": "both"
+        },
+        {
+          "id": "g-window",
+          "x": 24,
+          "y": 52,
+          "title": "Generous sliding scale",
+          "body": "Coffee, tea, and simple food shared on a generous sliding scale. Those who give more joyfully fill the basket for neighbors, with warmth and dignity for all.",
+          "tag": "Common Grounds",
+          "time": "both"
+        },
+        {
+          "id": "g-couch",
+          "x": 17,
+          "y": 70,
+          "title": "Stay as long as you like",
+          "body": "The couch is yours for catching up with a friend, meeting someone new, or reading peacefully beside the window.",
+          "tag": "Common Grounds",
+          "time": "both"
+        },
+        {
+          "id": "g-kids",
+          "x": 92,
+          "y": 74,
+          "title": "A corner for kids",
+          "body": "Small tables, crayons, and picture books sit just steps from where parents gather, so whole families enjoy community life side by side.",
+          "tag": "GENtle Care",
+          "time": "both"
+        },
+        {
+          "id": "g-made",
+          "x": 85,
+          "y": 51,
+          "title": "Made here",
+          "body": "The mugs, textiles, cushions, and benches are crafted in the studio next door. Everything in the café carries the care of Common Creations.",
+          "tag": "Common Creations",
+          "time": "both"
+        }
+      ],
+      "doors": [
+        {
+          "id": "g-door",
+          "x": 39,
+          "y": 52,
+          "label": "Into the studio",
+          "to": "creations",
+          "time": "both"
+        }
+      ]
+    },
+    {
+      "id": "creations",
+      "type": "image",
+      "kicker": "The studio",
+      "name": "Common Creations",
+      "intro": "A shared studio where anyone can make things, with tools, materials, and neighbors eager to teach and learn.",
+      "image": "/tour/creations.jpg",
+      "imageNight": "",
+      "focus": { "x": 45, "y": 60 },
+      "spots": [
+        {
+          "id": "c-wheel",
+          "x": 24,
+          "y": 66,
+          "title": "At the wheel",
+          "body": "Pottery wheels, kilns, and clay are held in common so everyone can create freely. First-timers sit beside potters who've been throwing clay for forty years.",
+          "tag": "Ensemble",
+          "time": "both"
+        },
+        {
+          "id": "c-mosaic",
+          "x": 63,
+          "y": 86,
+          "title": "The mosaic tree",
+          "body": "The tree in the floor was laid one tile at a time by dozens of hands, continually growing as new neighbors add their piece.",
+          "tag": "Common Creations",
+          "time": "both"
+        },
+        {
+          "id": "c-loom",
+          "x": 88,
+          "y": 76,
+          "title": "Mend & Blend",
+          "body": "The loom, sewing table, and clothes rack anchor a lively repair café. Bring a favorite jacket or wobbly chair and restore it alongside a neighbor.",
+          "tag": "Mend & Blend",
+          "time": "both"
+        },
+        {
+          "id": "c-easels",
+          "x": 71,
+          "y": 55,
+          "title": "Open studio nights",
+          "body": "On open studio nights the easels come out, music fills the room, and neighbors paint together—some to learn, some simply for the joy of company.",
+          "tag": "Ensemble",
+          "time": "both"
+        },
+        {
+          "id": "c-herbs",
+          "x": 68,
+          "y": 13,
+          "title": "Abundance renewed",
+          "body": "Dried flowers from the garden, timber offcuts from the woodshop, and colorful glass find joyful new life in every project.",
+          "tag": "Wasteless",
+          "time": "both"
+        }
+      ],
+      "doors": [
+        {
+          "id": "c-door",
+          "x": 89,
+          "y": 42,
+          "label": "To the gathering room",
+          "to": "club",
+          "time": "both"
+        }
+      ]
+    },
+    {
+      "id": "club",
+      "type": "image",
+      "kicker": "The gathering room",
+      "name": "Commons Club",
+      "intro": "This room flows with the rhythm of the day. Mornings welcome families and calm coworking; evenings come alive with music and dance. Toggle Day and Night to experience both.",
+      "image": "/tour/club-day.jpg",
+      "imageNight": "/tour/club-night.jpg",
+      "focus": { "x": 50, "y": 60 },
+      "spots": [
+        {
+          "id": "k-play",
+          "x": 46,
+          "y": 74,
+          "title": "Morning play",
+          "body": "In the mornings the floor opens into a sunlit play space where parents and caregivers gather, making the early years deeply shared and joyful.",
+          "tag": "GENtle Care",
+          "time": "day"
+        },
+        {
+          "id": "k-nursing",
+          "x": 22,
+          "y": 63,
+          "title": "A soft place to land",
+          "body": "New parents settle into cozy chairs, feed their little ones, and enjoy easy conversation with welcoming neighbors.",
+          "tag": "GENtle Care",
+          "time": "day"
+        },
+        {
+          "id": "k-work",
+          "x": 34,
+          "y": 56,
+          "title": "Working alongside others",
+          "body": "Remote workers, writers, and makers set up at the sunlit tables to share focus, coffee, and friendly company.",
+          "tag": "Commons Club",
+          "time": "day"
+        },
+        {
+          "id": "k-art",
+          "x": 52,
+          "y": 42,
+          "title": "The kids' art wall",
+          "body": "Every drawing from the morning sessions goes straight onto the gallery wall, filling the room with color and pride.",
+          "tag": "Common Creations",
+          "time": "day"
+        },
+        {
+          "id": "k-stage",
+          "x": 50,
+          "y": 46,
+          "title": "Open stage",
+          "body": "Local musicians, poets, and first-timers share the same intimate stage, glowing with acoustic warmth and neighborly cheer.",
+          "tag": "Ensemble",
+          "time": "night"
+        },
+        {
+          "id": "k-dance",
+          "x": 44,
+          "y": 58,
+          "title": "Dancing",
+          "body": "Salsa one week, folk dancing the next. Neighbors lead the steps, and the floor welcomes every dancer.",
+          "tag": "Ensemble",
+          "time": "night"
+        },
+        {
+          "id": "k-elders",
+          "x": 19,
+          "y": 63,
+          "title": "Everyone's invited",
+          "body": "Music nights bring grandparents, teenagers, parents, and toddlers together under one roof—every generation dancing in the same room.",
+          "tag": "Commons Club",
+          "time": "night"
+        },
+        {
+          "id": "k-bar",
+          "x": 90,
+          "y": 50,
+          "title": "Evening elixirs",
+          "body": "The bar pours house-made ginger lemonade, ceremonial cacao, and botanical tonics crafted for lively, clear-hearted evenings.",
+          "tag": "Commons Club",
+          "time": "night"
+        }
+      ],
+      "doors": [
+        {
+          "id": "k-door",
+          "x": 77,
+          "y": 41,
+          "label": "Into the greenhouse",
+          "to": "corridor",
+          "time": "both"
+        }
+      ]
+    },
+    {
+      "id": "corridor",
+      "type": "image",
+      "kicker": "Common Nature",
+      "name": "The Living Corridor",
+      "intro": "A greenhouse walkway connects the house to the back garden—a quiet green passage to slow down and breathe.",
+      "image": "/tour/corridor.jpg",
+      "imageNight": "",
+      "focus": { "x": 50, "y": 55 },
+      "spots": [
+        {
+          "id": "v-path",
+          "x": 50,
+          "y": 75,
+          "title": "A breathing path",
+          "body": "Walked slowly and mindfully, the corridor invites neighbors to breathe in fresh basil, rosemary, and warm earth between busy chapters of the day.",
+          "tag": "Common Nature",
+          "time": "both"
+        },
+        {
+          "id": "v-walls",
+          "x": 28,
+          "y": 40,
+          "title": "Growing up the walls",
+          "body": "Vertical planters fashioned from reclaimed gutters overflow with herbs, greens, and edible flowers, turning every vertical inch into living harvest.",
+          "tag": "SproutSee(d)",
+          "time": "both"
+        },
+        {
+          "id": "v-tomatoes",
+          "x": 88,
+          "y": 68,
+          "title": "Food you can pick",
+          "body": "Sun-warmed tomatoes, sweet peppers, and fresh herbs grow within arm's reach, ready to taste straight from the vine.",
+          "tag": "SproutSee(d)",
+          "time": "both"
+        },
+        {
+          "id": "v-volunteer",
+          "x": 61,
+          "y": 49,
+          "title": "Tended together",
+          "body": "Neighbors drop in to water, prune, and harvest side by side, passing along living knowledge one season at a time.",
+          "tag": "Common Nature",
+          "time": "both"
+        }
+      ],
+      "doors": [
+        {
+          "id": "v-door",
+          "x": 51,
+          "y": 44,
+          "label": "Out to the back garden",
+          "to": "garden",
+          "time": "both"
+        }
+      ]
+    },
+    {
+      "id": "garden",
+      "type": "image",
+      "kicker": "Common Nature & Common Table",
+      "name": "The Back Garden",
+      "intro": "By day the back garden is a classroom, a farm, and an outdoor kitchen. At dusk the long table appears and everyone feasts together. Toggle Day and Night to see both.",
+      "image": "/tour/garden-day.jpg",
+      "imageNight": "/tour/garden-night.jpg",
+      "focus": { "x": 50, "y": 60 },
+      "spots": [
+        {
+          "id": "n-planting",
+          "x": 52,
+          "y": 70,
+          "title": "Learning from elders",
+          "body": "Kids learn to plant from seasoned growers who have tended soil for decades. Care for the earth, and she cares for all of us.",
+          "tag": "SproutSee(d)",
+          "time": "day"
+        },
+        {
+          "id": "n-stove",
+          "x": 86,
+          "y": 60,
+          "title": "Cooking from the garden",
+          "body": "The wood-fired stove sits steps from the raised beds. Harvest picked in the afternoon simmers into supper by evening.",
+          "tag": "Scrappy Table",
+          "time": "day"
+        },
+        {
+          "id": "n-jars",
+          "x": 19,
+          "y": 74,
+          "title": "Saving the harvest",
+          "body": "Canning, pickling, and seed saving fill the pantry shelves for neighbors all winter long and carry heirloom seeds into next spring.",
+          "tag": "SproutSee(d)",
+          "time": "day"
+        },
+        {
+          "id": "n-workday",
+          "x": 62,
+          "y": 52,
+          "title": "Garden workdays",
+          "body": "Weekly workdays bring neighbors together to plant, mulch, and harvest—one of the warmest ways to make a new friend is sharing a trowel.",
+          "tag": "Common Nature",
+          "time": "day"
+        },
+        {
+          "id": "n-table",
+          "x": 56,
+          "y": 76,
+          "title": "The long table",
+          "body": "Every week the long tables stretch beneath string lights and everyone eats together. Grown here, cooked together, and shared with love—where there is love, there is always plenty.",
+          "tag": "Common Table",
+          "time": "night"
+        },
+        {
+          "id": "n-menu",
+          "x": 4,
+          "y": 43,
+          "title": "Tonight's feast",
+          "body": "The evening menu celebrates whatever is brightest in the garden and freshest in the shared kitchen, honoring every ingredient.",
+          "tag": "Wasteless",
+          "time": "night"
+        },
+        {
+          "id": "n-drum",
+          "x": 37,
+          "y": 57,
+          "title": "Music at the table",
+          "body": "Someone always brings a drum or an acoustic guitar. Shared meals blossom into songs, and songs carry warmly into the night.",
+          "tag": "Ensemble",
+          "time": "night"
+        },
+        {
+          "id": "n-elder",
+          "x": 51,
+          "y": 55,
+          "title": "A seat for everyone",
+          "body": "Elders, kids, longtime neighbors, and first-time guests all share the same long table—passing warm bread and stories across the candlelit wood.",
+          "tag": "Common Table",
+          "time": "night"
+        }
+      ],
+      "doors": [
+        {
+          "id": "n-door-day",
+          "x": 47,
+          "y": 38,
+          "label": "Out to the fire circle",
+          "to": "fire",
+          "time": "day"
+        },
+        {
+          "id": "n-door-night",
+          "x": 49,
+          "y": 46,
+          "label": "Out to the fire circle",
+          "to": "fire",
+          "time": "night"
+        }
+      ]
+    },
+    {
+      "id": "fire",
+      "type": "image",
+      "kicker": "At dusk",
+      "name": "The Fire Circle",
+      "intro": "As twilight settles, people drift out back to the fire. This is the glowing heart of the Light House.",
+      "image": "/tour/fire.jpg",
+      "imageNight": "",
+      "focus": { "x": 50, "y": 65 },
+      "spots": [
+        {
+          "id": "f-fire",
+          "x": 55,
+          "y": 73,
+          "title": "The fire at the center",
+          "body": "Every Light House tends a fire—for seasonal celebrations, reflection circles, acoustic sing-alongs, and golden marshmallows.",
+          "tag": "Common Hearth",
+          "time": "both"
+        },
+        {
+          "id": "f-library",
+          "x": 14,
+          "y": 50,
+          "title": "Story time",
+          "body": "The little free library holds well-loved books to borrow and share. On Sunday evenings, neighbors gather to read aloud by the embers.",
+          "tag": "Common Creations",
+          "time": "both"
+        },
+        {
+          "id": "f-stories",
+          "x": 75,
+          "y": 70,
+          "title": "Stories passed down",
+          "body": "Elders read and share lived stories with the kids, keeping alive a timeless circle of belonging.",
+          "tag": "GENtle Care",
+          "time": "both"
+        },
+        {
+          "id": "f-council",
+          "x": 48,
+          "y": 59,
+          "title": "Sitting in council",
+          "body": "Once a month the community sits in circle to listen, dream, and tend the Light House together—every voice welcomed in enduring stewardship.",
+          "tag": "Common Hearth",
+          "time": "both"
+        }
+      ],
+      "doors": [
+        {
+          "id": "f-door",
+          "x": 32,
+          "y": 12,
+          "label": "See the bigger picture",
+          "to": "network",
+          "time": "both"
+        }
+      ]
+    },
+    {
+      "id": "network",
+      "type": "network",
+      "kicker": "Beyond one house",
+      "name": "The Mycelial Network",
+      "intro": "One Light House is a beginning. Beneath a forest, mycelium links the trees and carries nourishment between them. Common Unity grows the same way: Light Houses in towns and Commons on open land, flourishing together.",
+      "image": "",
+      "imageNight": "",
+      "focus": { "x": 50, "y": 50 },
+      "spots": [
+        {
+          "id": "m-lh1",
+          "x": 46,
+          "y": 46,
+          "title": "A Light House",
+          "body": "Light Houses sit right inside towns and neighborhoods, an easy walk from home—a café, studio, gathering room, garden, kitchen, and hearth tended together.",
+          "tag": "Light House",
+          "time": "both",
+          "kind": "lighthouse"
+        },
+        {
+          "id": "m-lh2",
+          "x": 53,
+          "y": 52,
+          "title": "Light Houses, plural",
+          "body": "As more homes enter enduring stewardship, a town blossoms with multiple Light Houses, each shaped by the neighbors and stories around it.",
+          "tag": "Light House",
+          "time": "both",
+          "kind": "lighthouse"
+        },
+        {
+          "id": "m-lh3",
+          "x": 26,
+          "y": 32,
+          "title": "The next town over",
+          "body": "Neighboring towns share teachers, tools, harvests, and friendships—a warm seat awaits you at every Light House table.",
+          "tag": "Light House",
+          "time": "both",
+          "kind": "lighthouse"
+        },
+        {
+          "id": "m-lh4",
+          "x": 72,
+          "y": 66,
+          "title": "Cities, too",
+          "body": "Light Houses take root in bustling city blocks as readily as quiet towns, rekindling everyday gathering grounds right down the street.",
+          "tag": "Light House",
+          "time": "both",
+          "kind": "lighthouse"
+        },
+        {
+          "id": "m-h1",
+          "x": 12,
+          "y": 72,
+          "title": "A Commons",
+          "body": "Commons rest on open land farther out—growing food for Light House kitchens, tending pastures and orchards, and generating clean energy.",
+          "tag": "Commons",
+          "time": "both",
+          "kind": "harbor"
+        },
+        {
+          "id": "m-h2",
+          "x": 84,
+          "y": 22,
+          "title": "Camps and retreats",
+          "body": "Kids travel out to a Commons for summer camp and woodland craft, while grown-ups gather for seasonal retreats and stargazing.",
+          "tag": "Commons",
+          "time": "both",
+          "kind": "harbor"
+        },
+        {
+          "id": "m-h3",
+          "x": 88,
+          "y": 84,
+          "title": "The living farm",
+          "body": "Commons hold animal sanctuaries, heritage orchards, and outdoor classrooms where hands-on learning blooms under open skies.",
+          "tag": "Commons",
+          "time": "both",
+          "kind": "harbor"
+        },
+        {
+          "id": "m-threads",
+          "x": 36,
+          "y": 60,
+          "title": "The threads between",
+          "body": "Harvest flows from Commons to Light Houses; skills, songs, tools, and care travel both ways. Every place flourishes more richly because of the others.",
+          "tag": "Mycelial network",
+          "time": "both",
+          "kind": "thread"
+        }
+      ],
+      "doors": []
+    }
+  ]
+}
