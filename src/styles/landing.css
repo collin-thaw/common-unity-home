@@ -19,6 +19,12 @@
   --cu-font-body: "Figtree", "Avenir Next", "Segoe UI", system-ui, sans-serif;
   --cu-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 
+  /* Unified Type Scale — consistent across every section */
+  --cu-type-h2: clamp(36px, 4.6vw, 60px);
+  --cu-type-lede: clamp(18px, 1.55vw, 21px);
+  --cu-type-card-h3: clamp(24px, 2.4vw, 34px);
+  --cu-type-card-body: clamp(15px, 1.25vw, 16.5px);
+
   background: var(--cu-ink);
   color: var(--cu-cream);
   font-family: var(--cu-font-body);
@@ -356,16 +362,17 @@
 }
 
 .cu-band h2 {
-  font-size: clamp(32px, 4.4vw, 56px);
+  font-size: var(--cu-type-h2);
   line-height: 1.08;
   text-shadow: 0 2px 24px rgba(0, 0, 0, 0.38);
 }
 
 .cu-lede {
-  font-size: clamp(17px, 1.55vw, 20px);
-  color: var(--cu-cream-dim);
-  margin-top: 16px;
-  max-width: 56ch;
+  font-size: var(--cu-type-lede);
+  line-height: 1.54;
+  color: rgba(251, 243, 228, 0.86);
+  margin-top: 14px;
+  max-width: 58ch;
 }
 
 .cu-section-head {
@@ -414,21 +421,17 @@
   text-align: center;
 }
 
-.cu-why h2 {
-  font-size: clamp(38px, 5.2vw, 68px);
-}
-
 .cu-why-prose-group {
-  margin-top: 28px;
+  margin-top: 24px;
   display: grid;
-  gap: 18px;
-  max-width: 52ch;
+  gap: 16px;
+  max-width: 54ch;
 }
 
 .cu-why-prose {
-  font-size: clamp(19px, 1.65vw, 22px);
-  line-height: 1.58;
-  color: var(--cu-cream-dim);
+  font-size: var(--cu-type-lede);
+  line-height: 1.56;
+  color: rgba(251, 243, 228, 0.86);
 }
 
 /* Stacked glowing "Come ___" invitation deck */
@@ -703,16 +706,9 @@
   margin-bottom: clamp(8px, 1.2vh, 14px);
 }
 
-.cu-values h2 {
-  font-size: clamp(28px, min(4.2vw, 5.2vh), 54px);
-}
-
 .cu-values .cu-lede {
-  margin-top: clamp(8px, 1.2vh, 14px);
-  font-size: clamp(16px, min(1.6vw, 2.3vh), 20px);
-  line-height: 1.48;
-  max-width: 62ch;
-  color: rgba(251, 243, 228, 0.86);
+  margin-top: clamp(10px, 1.3vh, 14px);
+  max-width: 60ch;
 }
 
 .cu-value-grid {
@@ -781,7 +777,7 @@
 }
 
 .cu-value h3 {
-  font-size: clamp(22px, min(2.5vw, 3.4vh), 35px);
+  font-size: var(--cu-type-card-h3);
   line-height: 1.06;
   margin-top: clamp(2px, 0.5vh, 6px);
   color: var(--cu-cream);
@@ -790,7 +786,7 @@
 .cu-value p {
   color: rgba(251, 243, 228, 0.92);
   margin-top: clamp(5px, 0.75vh, 8px);
-  font-size: clamp(14px, min(1.3vw, 1.95vh), 16.5px);
+  font-size: var(--cu-type-card-body);
   line-height: 1.4;
 }
 
@@ -801,7 +797,7 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: clamp(22px, 3vh, 42px) 0 clamp(24px, 3.2vh, 44px);
+  padding: clamp(20px, 2.8vh, 38px) 0 clamp(22px, 3vh, 40px);
 }
 
 .cu-ways-wrap {
@@ -811,21 +807,15 @@
 }
 
 .cu-ways-head {
-  margin-bottom: clamp(8px, 1.4vh, 16px);
+  margin-bottom: clamp(8px, 1.2vh, 14px);
 }
 
 .cu-ways-head .cu-eyebrow {
   margin-bottom: clamp(6px, 1vh, 12px);
 }
 
-.cu-ways-head h2 {
-  font-size: clamp(28px, min(4vw, 4.8vh), 50px);
-}
-
 .cu-ways-head .cu-lede {
-  margin-top: clamp(6px, 1vh, 12px);
-  font-size: clamp(14.5px, min(1.3vw, 1.9vh), 17.5px);
-  line-height: 1.48;
+  margin-top: clamp(10px, 1.3vh, 14px);
   max-width: 60ch;
 }
 
@@ -842,8 +832,8 @@
 
 .cu-hub-lantern {
   position: relative;
-  width: clamp(42px, 5.2vh, 52px);
-  height: clamp(42px, 5.2vh, 52px);
+  width: clamp(40px, 4.8vh, 50px);
+  height: clamp(40px, 4.8vh, 50px);
   display: grid;
   place-items: center;
   border-radius: 50%;
@@ -860,7 +850,7 @@
 
 .cu-hub-threads {
   width: 100%;
-  height: clamp(26px, 3.8vh, 46px);
+  height: clamp(22px, 3.2vh, 38px);
   display: block;
   overflow: visible;
   filter: drop-shadow(0 0 8px rgba(255, 198, 92, 0.35));
@@ -881,7 +871,7 @@
 
 .cu-pano-scene {
   position: relative;
-  height: clamp(128px, 21vh, 210px);
+  height: clamp(200px, 31vh, 310px);
   display: grid;
   grid-template-columns: 1fr 1fr;
   overflow: hidden;
@@ -904,7 +894,7 @@
   position: absolute;
   left: 50%;
   top: 50%;
-  width: clamp(78px, 11vh, 118px);
+  width: clamp(96px, 14vh, 144px);
   translate: -50% -50%;
   filter: drop-shadow(0 0 28px rgba(124, 200, 238, 0.45));
 }
@@ -987,14 +977,14 @@
 }
 
 .cu-wing h3 {
-  font-size: clamp(24px, min(2.4vw, 3.2vh), 34px);
+  font-size: var(--cu-type-card-h3);
   line-height: 1.08;
   color: var(--cu-cream);
 }
 
 .cu-wing p {
-  color: var(--cu-cream-dim);
-  font-size: clamp(14px, min(1.25vw, 1.8vh), 15.5px);
+  color: rgba(251, 243, 228, 0.88);
+  font-size: var(--cu-type-card-body);
   line-height: 1.5;
 }
 
