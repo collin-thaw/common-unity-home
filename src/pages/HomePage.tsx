@@ -360,20 +360,13 @@ export function HomePage() {
                   {/* Left Wing: The Common Network */}
                   <article className="cu-wing net">
                     <p className="cu-way-tag sky">
-                      {networkWing?.tag || 'Neighbor-Stewarded Cooperative'}
+                      {networkWing?.tag || 'Community-Stewarded Cooperative'}
                     </p>
                     <h3>{networkWing?.title || 'The Common Network'}</h3>
                     <p>
                       {networkWing?.body ||
-                        'The living web of independent Lighthouses and gatherings happening right now—guided by one-neighbor, one-voice stewardship and transparent shared care.'}
+                        'The living web of local Lighthouses and gatherings happening right now—guided by one-neighbor, one-voice stewardship and transparent shared care.'}
                     </p>
-                    {networkWing?.pills && networkWing.pills.length > 0 && (
-                      <ul className="cu-wing-pills sky">
-                        {networkWing.pills.map((pill) => (
-                          <li key={pill}>{pill}</li>
-                        ))}
-                      </ul>
-                    )}
                     <div className="cu-way-actions">
                       <a
                         className="cu-btn sky small"
@@ -410,13 +403,6 @@ export function HomePage() {
                       {fundWing?.body ||
                         'The shared charitable basket keeping doors open—funding free seats, community gardens, shared tools, and homes & open land held in enduring stewardship as Living Commons.'}
                     </p>
-                    {fundWing?.pills && fundWing.pills.length > 0 && (
-                      <ul className="cu-wing-pills lantern">
-                        {fundWing.pills.map((pill) => (
-                          <li key={pill}>{pill}</li>
-                        ))}
-                      </ul>
-                    )}
                     <div className="cu-way-actions">
                       <Link
                         className="cu-btn primary small"

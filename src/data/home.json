@@ -546,23 +546,15 @@
     "networkWing": {
       "tag": "Community-Stewarded Cooperative",
       "title": "The Common Network",
-      "body": "The living web of independent Lighthouses and gatherings happening right now—guided by one-neighbor, one-voice stewardship and transparent shared care.",
-      "pills": [
-        "1 Neighbor, 1 Voice",
-        "Shared Care",
-        "Local Lighthouses"
-      ],
+      "body": "The living web of local Lighthouses and gatherings happening right now—guided by one-neighbor, one-voice stewardship and transparent shared care.",
+      "pills": [],
       "ctaLabel": "Explore the Common Network"
     },
     "fundWing": {
       "tag": "Living Commons & Open Doors",
       "title": "The Common Fund",
       "body": "The shared charitable basket keeping doors open—funding free seats, community gardens, shared tools, and homes & open land held in enduring stewardship as Living Commons.",
-      "pills": [
-        "Open Seats",
-        "Gardens & Tools",
-        "Living Commons"
-      ],
+      "pills": [],
       "ctaLabel": "Take the Virtual Tour"
     },
     "structurePrompt": "How we're structured — our enduring stewardship model",

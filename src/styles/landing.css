@@ -792,35 +792,41 @@
 
 /* ---------- Section 4: Two Hearts, Held in Common (Mockup 2 x 3 Mashup — 1-Screen Responsive) */
 .cu-ways {
-  min-height: 100vh;
-  min-height: 100svh;
+  height: 100vh;
+  height: 100svh;
+  min-height: 620px;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: clamp(20px, 2.8vh, 38px) 0 clamp(22px, 3vh, 40px);
+  padding: clamp(16px, 2.2vh, 30px) 0;
 }
 
 .cu-ways-wrap {
+  flex: 1;
+  min-height: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: center;
 }
 
 .cu-ways-head {
-  margin-bottom: clamp(8px, 1.2vh, 14px);
-}
-
-.cu-ways-head .cu-eyebrow {
+  flex: none;
   margin-bottom: clamp(6px, 1vh, 12px);
 }
 
+.cu-ways-head .cu-eyebrow {
+  margin-bottom: clamp(4px, 0.8vh, 10px);
+}
+
 .cu-ways-head .cu-lede {
-  margin-top: clamp(10px, 1.3vh, 14px);
+  margin-top: clamp(6px, 1vh, 12px);
   max-width: 60ch;
 }
 
 /* Central Glowing Lantern + Branching Mycelium Threads */
 .cu-hub {
+  flex: none;
   position: relative;
   width: 100%;
   display: flex;
@@ -832,8 +838,8 @@
 
 .cu-hub-lantern {
   position: relative;
-  width: clamp(40px, 4.8vh, 50px);
-  height: clamp(40px, 4.8vh, 50px);
+  width: clamp(36px, 4.4vh, 46px);
+  height: clamp(36px, 4.4vh, 46px);
   display: grid;
   place-items: center;
   border-radius: 50%;
@@ -850,15 +856,20 @@
 
 .cu-hub-threads {
   width: 100%;
-  height: clamp(22px, 3.2vh, 38px);
+  height: clamp(18px, 2.6vh, 32px);
   display: block;
   overflow: visible;
   filter: drop-shadow(0 0 8px rgba(255, 198, 92, 0.35));
 }
 
-/* Unified Panoramic Twilight Window */
+/* Unified Panoramic Twilight Window — flexes to guarantee 1-screen fit */
 .cu-panoramic {
+  flex: 1 1 auto;
+  min-height: 0;
+  max-height: 600px;
   width: 100%;
+  display: flex;
+  flex-direction: column;
   border-radius: 26px;
   overflow: hidden;
   background: rgba(12, 15, 29, 0.88);
@@ -870,8 +881,9 @@
 }
 
 .cu-pano-scene {
+  flex: 1 1 auto;
+  min-height: 160px;
   position: relative;
-  height: clamp(200px, 31vh, 310px);
   display: grid;
   grid-template-columns: 1fr 1fr;
   overflow: hidden;
@@ -935,6 +947,7 @@
 
 /* Two Frosted Wings Anchored Inside the Lower Half */
 .cu-pano-wings {
+  flex: none;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   position: relative;
@@ -955,10 +968,10 @@
 }
 
 .cu-wing {
-  padding: clamp(18px, 2.5vh, 28px) clamp(20px, 2.6vw, 34px) clamp(20px, 2.8vh, 30px);
+  padding: clamp(16px, 2.2vh, 24px) clamp(20px, 2.6vw, 32px) clamp(18px, 2.4vh, 26px);
   display: flex;
   flex-direction: column;
-  gap: clamp(8px, 1.1vh, 12px);
+  gap: clamp(6px, 0.9vh, 10px);
 }
 
 .cu-way-tag {
@@ -1498,14 +1511,22 @@
 }
 
 @media (max-width: 820px) {
+  .cu-ways {
+    height: auto;
+    min-height: 100svh;
+  }
   .cu-hub-threads {
     display: none;
   }
   .cu-hub {
     margin-bottom: 10px;
   }
+  .cu-panoramic {
+    max-height: none;
+  }
   .cu-pano-scene {
-    height: 120px;
+    flex: none;
+    height: 150px;
   }
   .cu-pano-wings {
     grid-template-columns: minmax(0, 1fr);
