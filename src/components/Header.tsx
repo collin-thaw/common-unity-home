@@ -17,7 +17,7 @@ export function Header({
 
   if (floating) {
     return (
-      <header className="pointer-events-none fixed left-0 right-0 top-0 z-40 px-4 py-3.5 sm:px-7 sm:py-4">
+      <header className="pointer-events-none absolute left-0 right-0 top-0 z-40 px-4 py-3.5 sm:px-7 sm:py-4">
         <div className="mx-auto flex max-w-6xl items-center justify-end">
           <nav
             aria-label="Primary"

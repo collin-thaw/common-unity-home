@@ -29,6 +29,14 @@ export function HomePage() {
 
   useEffect(() => {
     document.title = `${data.site.name} — ${data.hero.headline}`;
+    const prevHtmlBg = document.documentElement.style.backgroundColor;
+    const prevBodyBg = document.body.style.backgroundColor;
+    document.documentElement.style.backgroundColor = '#0a0c18';
+    document.body.style.backgroundColor = '#0a0c18';
+    return () => {
+      document.documentElement.style.backgroundColor = prevHtmlBg;
+      document.body.style.backgroundColor = prevBodyBg;
+    };
   }, []);
 
   useEffect(() => {
@@ -51,10 +59,9 @@ export function HomePage() {
 
   return (
     <div className="cu-landing">
-      <Header floating networkUrl={data.hero.primaryCtaUrl} />
-
       {/* 1. HERO — Full-bleed yard.jpg front porch */}
       <section className="cu-hero" id="top">
+        <Header floating networkUrl={data.hero.primaryCtaUrl} />
         <div
           className="cu-photo"
           style={
@@ -446,7 +453,6 @@ export function HomePage() {
                 >
                   Common Network
                 </a>
-                <Link to="/studio/">{data.footer.studioLinkLabel}</Link>
               </nav>
             </div>
           </footer>
