@@ -27,7 +27,7 @@
     "legacy": {
       "link": "Have a home or land with a story? Leave a light on.",
       "heading": "Leave a light on",
-      "body": "Every Light House begins as someone's cherished home. Common Unity receives homes through enduring stewardship from people who love their town and want their home to keep welcoming neighbors in.\n\nThat can unfold as part of your legacy, or begin while you're still living there. Either way, we dream up together what your Light House becomes, so the house is already full of that spirit before it opens its doors.\n\nThis is how land returns to the commons: gently, one home at a time, held in common. If this speaks to you, let's talk."
+      "body": "Every Lighthouse begins as someone's cherished home. Common Unity receives homes through enduring stewardship from people who love their town and want their home to keep welcoming neighbors in.\n\nThat can unfold as part of your legacy, or begin while you're still living there. Either way, we dream up together what your Lighthouse becomes, so the house is already full of that spirit before it opens its doors.\n\nThis is how land returns to the commons: gently, one home at a time, held in common. If this speaks to you, let's talk."
     }
   },
   "rooms": [
@@ -35,8 +35,8 @@
       "id": "yard",
       "type": "image",
       "kicker": "Front yard",
-      "name": "The Light House",
-      "intro": "Every Light House begins as a loved home, now open to everyone. Tap the glowing stories to see what's unfolding, then head up the porch steps.",
+      "name": "The Lighthouse",
+      "intro": "Every Lighthouse begins as a loved home, now open to everyone. Tap the glowing stories to see what's unfolding, then head up the porch steps.",
       "image": "/tour/yard.jpg",
       "imageNight": "",
       "focus": { "x": 55, "y": 60 },
@@ -100,7 +100,7 @@
           "x": 84,
           "y": 78,
           "title": "Around the fire pit",
-          "body": "Stories, songs, and conversations that linger well into the evening. Fire is the oldest gathering place there is, and every Light House keeps one glowing.",
+          "body": "Stories, songs, and conversations that linger well into the evening. Fire is the oldest gathering place there is, and every Lighthouse keeps one glowing.",
           "tag": "Common Hearth",
           "time": "both"
         },
@@ -518,7 +518,7 @@
       "type": "image",
       "kicker": "At dusk",
       "name": "The Fire Circle",
-      "intro": "As twilight settles, people drift out back to the fire. This is the glowing heart of the Light House.",
+      "intro": "As twilight settles, people drift out back to the fire. This is the glowing heart of the Lighthouse.",
       "image": "/tour/fire.jpg",
       "imageNight": "",
       "focus": { "x": 50, "y": 65 },
@@ -528,7 +528,7 @@
           "x": 55,
           "y": 73,
           "title": "The fire at the center",
-          "body": "Every Light House tends a fire—for seasonal celebrations, reflection circles, acoustic sing-alongs, and golden marshmallows.",
+          "body": "Every Lighthouse tends a fire—for seasonal celebrations, reflection circles, acoustic sing-alongs, and golden marshmallows.",
           "tag": "Common Hearth",
           "time": "both"
         },
@@ -555,7 +555,7 @@
           "x": 48,
           "y": 59,
           "title": "Sitting in council",
-          "body": "Once a month the community sits in circle to listen, dream, and tend the Light House together—every voice welcomed in enduring stewardship.",
+          "body": "Once a month the community sits in circle to listen, dream, and tend the Lighthouse together—every voice welcomed in enduring stewardship.",
           "tag": "Common Hearth",
           "time": "both"
         }
@@ -576,7 +576,7 @@
       "type": "network",
       "kicker": "Beyond one house",
       "name": "The Mycelial Network",
-      "intro": "One Light House is a beginning. Beneath a forest, mycelium links the trees and carries nourishment between them. Common Unity grows the same way: Light Houses in towns and Commons on open land, flourishing together.",
+      "intro": "One Lighthouse is a beginning. Beneath a forest, mycelium links the trees and carries nourishment between them. Common Unity grows the same way: Lighthouses in towns and Commons on open land, flourishing together.",
       "image": "",
       "imageNight": "",
       "focus": { "x": 50, "y": 50 },
@@ -585,9 +585,9 @@
           "id": "m-lh1",
           "x": 46,
           "y": 46,
-          "title": "A Light House",
-          "body": "Light Houses sit right inside towns and neighborhoods, an easy walk from home—a café, studio, gathering room, garden, kitchen, and hearth tended together.",
-          "tag": "Light House",
+          "title": "A Lighthouse",
+          "body": "Lighthouses sit right inside towns and neighborhoods, an easy walk from home—a café, studio, gathering room, garden, kitchen, and hearth tended together.",
+          "tag": "Lighthouse",
           "time": "both",
           "kind": "lighthouse"
         },
@@ -595,9 +595,9 @@
           "id": "m-lh2",
           "x": 53,
           "y": 52,
-          "title": "Light Houses, plural",
-          "body": "As more homes enter enduring stewardship, a town blossoms with multiple Light Houses, each shaped by the neighbors and stories around it.",
-          "tag": "Light House",
+          "title": "Lighthouses, plural",
+          "body": "As more homes enter enduring stewardship, a town blossoms with multiple Lighthouses, each shaped by the neighbors and stories around it.",
+          "tag": "Lighthouse",
           "time": "both",
           "kind": "lighthouse"
         },
@@ -606,8 +606,8 @@
           "x": 26,
           "y": 32,
           "title": "The next town over",
-          "body": "Neighboring towns share teachers, tools, harvests, and friendships—a warm seat awaits you at every Light House table.",
-          "tag": "Light House",
+          "body": "Neighboring towns share teachers, tools, harvests, and friendships—a warm seat awaits you at every Lighthouse table.",
+          "tag": "Lighthouse",
           "time": "both",
           "kind": "lighthouse"
         },
@@ -616,8 +616,8 @@
           "x": 72,
           "y": 66,
           "title": "Cities, too",
-          "body": "Light Houses take root in bustling city blocks as readily as quiet towns, rekindling everyday gathering grounds right down the street.",
-          "tag": "Light House",
+          "body": "Lighthouses take root in bustling city blocks as readily as quiet towns, rekindling everyday gathering grounds right down the street.",
+          "tag": "Lighthouse",
           "time": "both",
           "kind": "lighthouse"
         },
@@ -626,7 +626,7 @@
           "x": 12,
           "y": 72,
           "title": "A Commons",
-          "body": "Commons rest on open land farther out—growing food for Light House kitchens, tending pastures and orchards, and generating clean energy.",
+          "body": "Commons rest on open land farther out—growing food for Lighthouse kitchens, tending pastures and orchards, and generating clean energy.",
           "tag": "Commons",
           "time": "both",
           "kind": "harbor"
@@ -656,7 +656,7 @@
           "x": 36,
           "y": 60,
           "title": "The threads between",
-          "body": "Harvest flows from Commons to Light Houses; skills, songs, tools, and care travel both ways. Every place flourishes more richly because of the others.",
+          "body": "Harvest flows from Commons to Lighthouses; skills, songs, tools, and care travel both ways. Every place flourishes more richly because of the others.",
           "tag": "Mycelial network",
           "time": "both",
           "kind": "thread"

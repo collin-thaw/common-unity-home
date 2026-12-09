@@ -491,7 +491,7 @@ export function TourPage() {
       {/* Opener Welcome Overlay */}
       {showOpener && (
         <section
-          aria-label="Welcome to the Light House Tour"
+          aria-label="Welcome to the Lighthouse Tour"
           className="fixed inset-0 z-40 flex items-center justify-center bg-[#121815]/90 p-6 backdrop-blur-md"
         >
           <div className="max-w-xl text-center">
