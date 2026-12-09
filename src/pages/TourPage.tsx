@@ -12,40 +12,35 @@ import {
   Heart,
   Home,
   Mail,
-  Maximize2,
-  Minus,
   Moon,
   Music,
   Palette,
   Phone,
-  Plus,
   RotateCcw,
   Sparkles,
   Sprout,
   Sun,
   Utensils,
+  Volume2,
+  VolumeX,
   X,
 } from 'lucide-react';
 import tourContent from '../data/tour.json';
 import type { TourData, TourDoor, TourRoom, TourSpot } from '../types/content';
 import { MycelialNetworkCanvas } from '../components/MycelialNetworkCanvas';
+import {
+  getRoomAtmosphere,
+  RoomAtmosphereCanvas,
+} from '../components/RoomAtmosphereCanvas';
+import { getRoomSoundscape, TourAmbientAudio } from '../utils/tourAudio';
 import '../styles/tour.css';
 
 const data = tourContent as TourData;
 const PROGRESS_KEY = 'common_unity_tour_progress_v3';
 
-const MIN_ZOOM = 1;
-const MAX_ZOOM = 2.4;
-
 interface ProgressState {
   visited: Record<string, boolean>;
   found: Record<string, boolean>;
-}
-
-interface CameraView {
-  scale: number;
-  x: number; // viewport % translateX
-  y: number; // viewport % translateY
 }
 
 interface PortalState {
@@ -55,8 +50,6 @@ interface PortalState {
   label: string;
   showVeil: boolean;
 }
-
-const DEFAULT_VIEW: CameraView = { scale: 1, x: 0, y: 0 };
 
 // Module-level image preload cache so rooms open seamlessly with zero blank pause
 const preloadCache = new Map<string, Promise<void>>();
@@ -102,16 +95,6 @@ function preloadImage(src?: string): Promise<void> {
   return promise;
 }
 
-function clampView(scale: number, x: number, y: number): CameraView {
-  const clampedScale = Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, scale));
-  const maxShift = (clampedScale - 1) * 50;
-  return {
-    scale: clampedScale,
-    x: Math.max(-maxShift, Math.min(maxShift, x)),
-    y: Math.max(-maxShift, Math.min(maxShift, y)),
-  };
-}
-
 function loadProgress(): ProgressState {
   try {
     const raw = localStorage.getItem(PROGRESS_KEY);
@@ -152,34 +135,44 @@ function getTagIcon(tag?: string) {
 }
 
 /**
- * Computes the spotlight camera target for a selected story so it glides
- * into the open half of the viewport opposite the Arch Window modal.
+ * Computes a smooth, edge-clamped camera zoom & pan transform for story focus
+ * or calm doorway walk-in, while resting at a rock-solid 1x frame otherwise.
  */
-function getSpotCameraView(
+function getCameraTransform(
+  portal: PortalState,
   spot: TourSpot | null,
   isDesktop: boolean,
   isNetworkRoom: boolean,
-): CameraView {
-  if (!spot || isNetworkRoom) return DEFAULT_VIEW;
+): string {
+  if (isNetworkRoom) {
+    return 'none';
+  }
+
+  if (portal.phase === 'entering') {
+    const scale = 1.68;
+    const maxShift = (scale - 1) * 50;
+    const tx = Math.max(-maxShift, Math.min(maxShift, -(portal.x - 50) * scale));
+    const ty = Math.max(-maxShift, Math.min(maxShift, -(portal.y - 50) * scale));
+    return `translate3d(${tx.toFixed(2)}%, ${ty.toFixed(2)}%, 0) scale(${scale})`;
+  }
+
+  if (!spot) {
+    return 'translate3d(0%, 0%, 0) scale(1)';
+  }
 
   const scale = isDesktop ? 1.48 : 1.26;
+  const maxShift = (scale - 1) * 50;
+
   const targetScreenX = isDesktop ? (spot.x < 50 ? 33 : 67) : 50;
   const targetScreenY = isDesktop ? 50 : 35;
 
   const rawTx = targetScreenX - 50 - (spot.x - 50) * scale;
   const rawTy = targetScreenY - 50 - (spot.y - 50) * scale;
 
-  return clampView(scale, rawTx, rawTy);
-}
+  const tx = Math.max(-maxShift, Math.min(maxShift, rawTx));
+  const ty = Math.max(-maxShift, Math.min(maxShift, rawTy));
 
-/**
- * Computes a calm, edge-clamped walk-in camera target centered on a doorway.
- */
-function getDoorPortalView(doorX: number, doorY: number): CameraView {
-  const scale = 1.68;
-  const rawTx = -(doorX - 50) * scale;
-  const rawTy = -(doorY - 50) * scale;
-  return clampView(scale, rawTx, rawTy);
+  return `translate3d(${tx.toFixed(2)}%, ${ty.toFixed(2)}%, 0) scale(${scale})`;
 }
 
 /**
@@ -236,10 +229,9 @@ export function TourPage() {
   const [copiedValue, setCopiedValue] = useState<string | null>(null);
   const [transitioning, setTransitioning] = useState(false);
 
-  // Interactive Camera State (Pan, Zoom, Subtle 3D Tilt)
-  const [view, setView] = useState<CameraView>(DEFAULT_VIEW);
-  const [tilt, setTilt] = useState<{ rx: number; ry: number }>({ rx: 0, ry: 0 });
-  const [isDragging, setIsDragging] = useState(false);
+  // Muted-by-default procedural ambient soundscape (0 KB audio assets)
+  const [soundOn, setSoundOn] = useState(false);
+  const audioRef = useRef<TourAmbientAudio | null>(null);
 
   // Gentle Door Portal Transition State
   const [portal, setPortal] = useState<PortalState>({
@@ -254,36 +246,6 @@ export function TourPage() {
   const [introOpen, setIntroOpen] = useState(true);
   const introHoverRef = useRef(false);
 
-  const stageRef = useRef<HTMLDivElement | null>(null);
-  const viewRef = useRef<CameraView>(DEFAULT_VIEW);
-  viewRef.current = view;
-
-  const dragStateRef = useRef<{
-    active: boolean;
-    startX: number;
-    startY: number;
-    originViewX: number;
-    originViewY: number;
-    moved: boolean;
-  }>({
-    active: false,
-    startX: 0,
-    startY: 0,
-    originViewX: 0,
-    originViewY: 0,
-    moved: false,
-  });
-
-  const pinchRef = useRef<{
-    active: boolean;
-    startDist: number;
-    startScale: number;
-  }>({
-    active: false,
-    startDist: 0,
-    startScale: 1,
-  });
-
   const [isDesktop, setIsDesktop] = useState<boolean>(() =>
     typeof window !== 'undefined' ? window.innerWidth >= 640 : true,
   );
@@ -294,9 +256,42 @@ export function TourPage() {
     return () => window.removeEventListener('resize', onResize);
   }, []);
 
+  useEffect(() => {
+    return () => {
+      audioRef.current?.dispose();
+      audioRef.current = null;
+    };
+  }, []);
+
   const room: TourRoom = rooms[roomIdx] || rooms[0];
   const isNetworkRoom = room.type === 'network';
   const hasNightMode = Boolean(room.imageNight);
+
+  const atmospherePreset = useMemo(
+    () => (isNetworkRoom ? 'none' : getRoomAtmosphere(room.id, isNight)),
+    [isNetworkRoom, room.id, isNight],
+  );
+
+  const soundscapeKind = useMemo(
+    () => getRoomSoundscape(room.id, isNight),
+    [room.id, isNight],
+  );
+
+  // Keep ambient audio synced when user switches rooms or Day/Night while sound is on
+  useEffect(() => {
+    if (soundOn && audioRef.current) {
+      audioRef.current.setScene(soundscapeKind);
+    }
+  }, [soundOn, soundscapeKind]);
+
+  const toggleSound = () => {
+    if (!audioRef.current) {
+      audioRef.current = new TourAmbientAudio();
+    }
+    const next = !soundOn;
+    setSoundOn(next);
+    audioRef.current.setEnabled(next, soundscapeKind);
+  };
 
   const visibleSpots = useMemo(() => {
     if (isNetworkRoom) return room.spots;
@@ -351,17 +346,12 @@ export function TourPage() {
     return () => window.clearTimeout(timer);
   }, [room.id]);
 
-  // Tuck the top-left intro pill away when a story opens & glide camera to story
+  // Always tuck the top-left intro pill away when a story opens so it never collides
   useEffect(() => {
-    if (portal.phase !== 'idle') return;
-    if (activeSpot) {
+    if (activeSpotId) {
       setIntroOpen(false);
-      setTilt({ rx: 0, ry: 0 });
-      setView(getSpotCameraView(activeSpot, isDesktop, isNetworkRoom));
-    } else {
-      setView(DEFAULT_VIEW);
     }
-  }, [activeSpot, isDesktop, isNetworkRoom, portal.phase]);
+  }, [activeSpotId]);
 
   useEffect(() => {
     setProgress((prev) => {
@@ -380,50 +370,6 @@ export function TourPage() {
     document.title = `${room.name} · Common Unity Lighthouse Tour`;
   }, [room.id, room.name]);
 
-  // Smooth wheel / trackpad zoom listener on stage
-  useEffect(() => {
-    const el = stageRef.current;
-    if (!el || isNetworkRoom) return;
-
-    const onWheel = (e: WheelEvent) => {
-      if (modalMode !== 'closed' || portal.phase !== 'idle') return;
-      e.preventDefault();
-
-      const rect = el.getBoundingClientRect();
-      const delta = -e.deltaY * (e.ctrlKey ? 0.008 : 0.0018);
-
-      setView((prev) => {
-        const nextScale = Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, prev.scale + delta));
-        if (nextScale === prev.scale) return prev;
-
-        // Subtle zoom-toward-pointer bias
-        const pointerPctX = ((e.clientX - rect.left) / rect.width - 0.5) * 100;
-        const pointerPctY = ((e.clientY - rect.top) / rect.height - 0.5) * 100;
-        const scaleRatio = nextScale / prev.scale;
-        const nextX = prev.x * scaleRatio - pointerPctX * (scaleRatio - 1) * 0.45;
-        const nextY = prev.y * scaleRatio - pointerPctY * (scaleRatio - 1) * 0.45;
-
-        return clampView(nextScale, nextX, nextY);
-      });
-    };
-
-    el.addEventListener('wheel', onWheel, { passive: false });
-    return () => el.removeEventListener('wheel', onWheel);
-  }, [isNetworkRoom, modalMode, portal.phase]);
-
-  const adjustZoom = useCallback((delta: number) => {
-    setView((prev) => clampView(prev.scale + delta, prev.x, prev.y));
-  }, []);
-
-  const resetCamera = useCallback(() => {
-    setTilt({ rx: 0, ry: 0 });
-    if (activeSpot) {
-      setView(getSpotCameraView(activeSpot, isDesktop, isNetworkRoom));
-    } else {
-      setView(DEFAULT_VIEW);
-    }
-  }, [activeSpot, isDesktop, isNetworkRoom]);
-
   // Room-to-room nav bar jump (preloaded so zero stuck frame)
   const goToRoom = useCallback(
     async (nextIndex: number) => {
@@ -438,7 +384,6 @@ export function TourPage() {
       }
       setTransitioning(true);
       setActiveSpotId(null);
-      setTilt({ rx: 0, ry: 0 });
 
       const targetRoom = rooms[nextIndex];
       await Promise.all([
@@ -448,7 +393,6 @@ export function TourPage() {
 
       setRoomIdx(nextIndex);
       setIsNight(false);
-      setView(DEFAULT_VIEW);
       window.history.replaceState(null, '', `/tour#${targetRoom.id}`);
       setTransitioning(false);
     },
@@ -470,9 +414,8 @@ export function TourPage() {
       if (targetIdx < 0) return;
       const targetRoom = rooms[targetIdx];
 
-      // Immediately clear story & tilt, fade out pills/hotspots, and start calm zoom into the doorway
+      // Immediately clear story, fade out pills/hotspots, and start calm zoom into the doorway
       setActiveSpotId(null);
-      setTilt({ rx: 0, ry: 0 });
       setPortal({
         phase: 'entering',
         x: door.x,
@@ -480,9 +423,6 @@ export function TourPage() {
         label: door.label,
         showVeil: false,
       });
-
-      // Gently glide toward the doorway itself
-      setView(getDoorPortalView(door.x, door.y));
 
       // Softly bloom the golden doorway veil midway through the walk-in
       const veilTimer = window.setTimeout(() => {
@@ -499,7 +439,6 @@ export function TourPage() {
       // Swap into the new room and gently settle from scale(1.06) → scale(1)
       setRoomIdx(targetIdx);
       setIsNight(false);
-      setView(DEFAULT_VIEW);
       window.history.replaceState(null, '', `/tour#${targetRoom.id}`);
       setPortal({
         phase: 'arriving',
@@ -546,15 +485,8 @@ export function TourPage() {
       if (e.key === 'Escape') {
         if (modalMode !== 'closed') setModalMode('closed');
         else if (activeSpotId) setActiveSpotId(null);
-        else if (viewRef.current.scale > 1.01) resetCamera();
       } else if (modalMode === 'closed' && portal.phase === 'idle') {
-        if (e.key === '+' || e.key === '=') {
-          if (!isNetworkRoom) adjustZoom(0.3);
-        } else if (e.key === '-') {
-          if (!isNetworkRoom) adjustZoom(-0.3);
-        } else if (e.key === '0') {
-          if (!isNetworkRoom) resetCamera();
-        } else if (activeSpotId && visibleSpots.length > 0) {
+        if (activeSpotId && visibleSpots.length > 0) {
           if (e.key === 'ArrowRight') {
             const nextIdx = (activeSpotIndex + 1) % visibleSpots.length;
             openSpot(visibleSpots[nextIdx]);
@@ -577,161 +509,14 @@ export function TourPage() {
   }, [
     activeSpotId,
     activeSpotIndex,
-    adjustZoom,
     goToRoom,
-    isNetworkRoom,
     modalMode,
     openSpot,
     portal.phase,
-    resetCamera,
     roomIdx,
     rooms.length,
     visibleSpots,
   ]);
-
-  // Pointer & Touch handlers for tactile pan, 3D tilt, and pinch-to-zoom
-  const handleMouseDown = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (isNetworkRoom || portal.phase !== 'idle' || e.button !== 0) return;
-    if ((e.target as HTMLElement).closest('button, a')) return;
-
-    dragStateRef.current = {
-      active: true,
-      startX: e.clientX,
-      startY: e.clientY,
-      originViewX: view.x,
-      originViewY: view.y,
-      moved: false,
-    };
-    setIsDragging(true);
-  };
-
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (isNetworkRoom || portal.phase !== 'idle') return;
-    const rect = stageRef.current?.getBoundingClientRect();
-    if (!rect) return;
-
-    if (dragStateRef.current.active) {
-      const dx = e.clientX - dragStateRef.current.startX;
-      const dy = e.clientY - dragStateRef.current.startY;
-      if (Math.hypot(dx, dy) > 5) {
-        dragStateRef.current.moved = true;
-      }
-
-      if (viewRef.current.scale > 1.02) {
-        const pctX = (dx / rect.width) * 100;
-        const pctY = (dy / rect.height) * 100;
-        setView((prev) =>
-          clampView(
-            prev.scale,
-            dragStateRef.current.originViewX + pctX,
-            dragStateRef.current.originViewY + pctY,
-          ),
-        );
-      } else {
-        // Tactile 3D look-around tilt even when at 1x zoom
-        const ry = Math.max(-6, Math.min(6, (dx / rect.width) * 18));
-        const rx = Math.max(-4.5, Math.min(4.5, -(dy / rect.height) * 14));
-        setTilt({ rx, ry });
-      }
-      return;
-    }
-
-    // Subtle ambient 3D tilt parallax on desktop hover when browsing freely
-    if (isDesktop && !activeSpot && viewRef.current.scale <= 1.02) {
-      const normX = (e.clientX - rect.left) / rect.width - 0.5;
-      const normY = (e.clientY - rect.top) / rect.height - 0.5;
-      setTilt({
-        rx: -normY * 2.4,
-        ry: normX * 2.8,
-      });
-    }
-  };
-
-  const endDrag = () => {
-    if (!dragStateRef.current.active) return;
-    dragStateRef.current.active = false;
-    setIsDragging(false);
-    if (viewRef.current.scale <= 1.02) {
-      setTilt({ rx: 0, ry: 0 });
-    }
-  };
-
-  const handleTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
-    if (isNetworkRoom || portal.phase !== 'idle') return;
-    if ((e.target as HTMLElement).closest('button, a')) return;
-
-    if (e.touches.length === 2) {
-      const dist = Math.hypot(
-        e.touches[0].clientX - e.touches[1].clientX,
-        e.touches[0].clientY - e.touches[1].clientY,
-      );
-      pinchRef.current = {
-        active: true,
-        startDist: dist,
-        startScale: viewRef.current.scale,
-      };
-      dragStateRef.current.active = false;
-      setIsDragging(true);
-    } else if (e.touches.length === 1) {
-      dragStateRef.current = {
-        active: true,
-        startX: e.touches[0].clientX,
-        startY: e.touches[0].clientY,
-        originViewX: viewRef.current.x,
-        originViewY: viewRef.current.y,
-        moved: false,
-      };
-      setIsDragging(true);
-    }
-  };
-
-  const handleTouchMove = (e: React.TouchEvent<HTMLDivElement>) => {
-    if (isNetworkRoom || portal.phase !== 'idle') return;
-    const rect = stageRef.current?.getBoundingClientRect();
-    if (!rect) return;
-
-    if (pinchRef.current.active && e.touches.length === 2) {
-      const dist = Math.hypot(
-        e.touches[0].clientX - e.touches[1].clientX,
-        e.touches[0].clientY - e.touches[1].clientY,
-      );
-      if (pinchRef.current.startDist > 0) {
-        const nextScale =
-          pinchRef.current.startScale * (dist / pinchRef.current.startDist);
-        setView((prev) => clampView(nextScale, prev.x, prev.y));
-      }
-      return;
-    }
-
-    if (dragStateRef.current.active && e.touches.length === 1) {
-      const dx = e.touches[0].clientX - dragStateRef.current.startX;
-      const dy = e.touches[0].clientY - dragStateRef.current.startY;
-      if (Math.hypot(dx, dy) > 5) {
-        dragStateRef.current.moved = true;
-      }
-
-      if (viewRef.current.scale > 1.02) {
-        const pctX = (dx / rect.width) * 100;
-        const pctY = (dy / rect.height) * 100;
-        setView((prev) =>
-          clampView(
-            prev.scale,
-            dragStateRef.current.originViewX + pctX,
-            dragStateRef.current.originViewY + pctY,
-          ),
-        );
-      } else {
-        const ry = Math.max(-5, Math.min(5, (dx / rect.width) * 16));
-        const rx = Math.max(-4, Math.min(4, -(dy / rect.height) * 12));
-        setTilt({ rx, ry });
-      }
-    }
-  };
-
-  const handleTouchEnd = () => {
-    pinchRef.current.active = false;
-    endDrag();
-  };
 
   const copyText = async (value: string) => {
     try {
@@ -756,22 +541,16 @@ export function TourPage() {
   const ActiveTagIcon = activeSpot ? getTagIcon(activeSpot.tag) : Sparkles;
   const isEnteringPortal = portal.phase === 'entering';
   const isArrivingPortal = portal.phase === 'arriving';
-  const isTilted = Math.abs(tilt.rx) > 0.05 || Math.abs(tilt.ry) > 0.05;
-  const isZoomedOrPanned =
-    view.scale > 1.02 || Math.abs(view.x) > 0.5 || Math.abs(view.y) > 0.5;
 
-  // Slight scale cushion when tilting at 1x so edges never reveal background
-  const effectiveScale =
-    isTilted && view.scale < 1.06 ? 1.06 : view.scale;
-
-  const cameraTransform = isNetworkRoom
-    ? 'none'
-    : `translate3d(${view.x.toFixed(2)}%, ${view.y.toFixed(2)}%, 0) scale(${effectiveScale.toFixed(3)}) rotateX(${tilt.rx.toFixed(2)}deg) rotateY(${tilt.ry.toFixed(2)}deg)`;
+  const cameraTransform = getCameraTransform(
+    portal,
+    activeSpot,
+    isDesktop,
+    isNetworkRoom,
+  );
 
   const cameraClassName = [
     'cu-stage-camera',
-    isDragging && 'cu-stage-camera--dragging',
-    !isDragging && isTilted && portal.phase === 'idle' && 'cu-stage-camera--tilting',
     isEnteringPortal && 'cu-stage-camera--portal-enter',
     isArrivingPortal && 'cu-stage-camera--portal-arrive',
   ]
@@ -780,42 +559,12 @@ export function TourPage() {
 
   return (
     <div className="cu-tour-root relative h-[100svh] w-screen overflow-hidden select-none">
-      {/* Main Scene Stage with Interactive Pan, Zoom, 3D Tilt & Door Portal */}
+      {/* Main Scene Stage — Calm Static Resting Frame + Story Spotlight + Door Portal */}
       <div
-        ref={stageRef}
-        className={`cu-stage-perspective relative h-full w-full overflow-hidden transition-opacity duration-300 ${
+        className={`relative h-full w-full overflow-hidden transition-opacity duration-300 ${
           transitioning ? 'opacity-0' : 'opacity-100'
-        } ${
-          !isNetworkRoom && portal.phase === 'idle'
-            ? isDragging
-              ? 'cursor-grabbing'
-              : 'cursor-grab'
-            : ''
         }`}
-        onMouseDown={handleMouseDown}
-        onMouseMove={handleMouseMove}
-        onMouseUp={endDrag}
-        onMouseLeave={() => {
-          endDrag();
-          setTilt({ rx: 0, ry: 0 });
-        }}
-        onTouchStart={handleTouchStart}
-        onTouchMove={handleTouchMove}
-        onTouchEnd={handleTouchEnd}
-        onDoubleClick={(e) => {
-          if (isNetworkRoom || portal.phase !== 'idle') return;
-          if ((e.target as HTMLElement).closest('button, a')) return;
-          if (view.scale > 1.15) {
-            resetCamera();
-          } else {
-            adjustZoom(0.65);
-          }
-        }}
         onClick={() => {
-          if (dragStateRef.current.moved) {
-            dragStateRef.current.moved = false;
-            return;
-          }
           if (activeSpotId) setActiveSpotId(null);
         }}
       >
@@ -847,6 +596,12 @@ export function TourPage() {
                 />
               )}
 
+              {/* Selective Living Atmosphere (hearth, greenhouse, night garden, fire circle) */}
+              <RoomAtmosphereCanvas
+                preset={atmospherePreset}
+                dimmed={Boolean(activeSpot || isEnteringPortal)}
+              />
+
               {/* Idle airy whisper (keeps daylight art vibrant when zoomed out) */}
               <div
                 className={`cu-tour-veil-idle pointer-events-none absolute inset-0 ${
@@ -868,7 +623,7 @@ export function TourPage() {
           )}
 
           {/* Interactive Living-Flame Story Hotspots & Option 3 Warm Hearth Door Pills
-              (fade out immediately on door click so zoom focuses cleanly on the doorway!) */}
+              (fade out immediately on door click so zoom focuses cleanly on the doorway) */}
           <div
             className={`absolute inset-0 transition-opacity duration-200 ${
               isEnteringPortal ? 'pointer-events-none opacity-0' : 'opacity-100'
@@ -989,7 +744,7 @@ export function TourPage() {
         )}
       </div>
 
-      {/* Top Overlay Header — Auto-collapsing Room Info + Day/Night + Come In */}
+      {/* Top Overlay Header — Auto-collapsing Room Info + Day/Night + Ambient Sound + Come In */}
       <header className="pointer-events-none absolute inset-x-0 top-0 z-20 flex items-start justify-between gap-3 p-4 sm:p-5">
         {/* Top-Left Collapsible Room Card / Toggle Pill */}
         <div
@@ -1102,6 +857,22 @@ export function TourPage() {
               </button>
             </div>
           )}
+
+          {/* Muted-by-default Ambient Sound Toggle */}
+          <button
+            type="button"
+            onClick={toggleSound}
+            aria-pressed={soundOn}
+            aria-label={soundOn ? 'Mute room ambience' : 'Enable room ambience'}
+            title={soundOn ? 'Mute room ambience' : 'Listen to room ambience'}
+            className={`cu-glass-panel inline-flex h-9 w-9 items-center justify-center rounded-full transition ${
+              soundOn
+                ? 'border-[#ffc65c]/70 text-[#ffc65c]'
+                : 'text-[#dfd5c3] hover:border-[#ffc65c]/45 hover:text-[#fbf3e4]'
+            }`}
+          >
+            {soundOn ? <Volume2 className="h-4 w-4" /> : <VolumeX className="h-4 w-4" />}
+          </button>
 
           <button
             type="button"
@@ -1275,51 +1046,6 @@ export function TourPage() {
             )}
           </div>
         </aside>
-      )}
-
-      {/* Compact Bottom-Right Camera Controls (+ / − / Reset View) */}
-      {!isNetworkRoom && portal.phase === 'idle' && (
-        <div className="pointer-events-auto fixed bottom-4 right-4 z-20 hidden items-center gap-1 rounded-full p-1 sm:inline-flex cu-glass-panel">
-          <button
-            type="button"
-            onClick={() => adjustZoom(-0.3)}
-            disabled={view.scale <= MIN_ZOOM + 0.01}
-            aria-label="Zoom out"
-            title="Zoom out"
-            className="inline-flex h-8 w-8 items-center justify-center rounded-full text-[#fbf3e4] transition hover:bg-white/10 hover:text-[#ffc65c] disabled:opacity-30"
-          >
-            <Minus className="h-3.5 w-3.5" />
-          </button>
-
-          {view.scale > 1.02 && (
-            <span className="min-w-[2.5rem] text-center text-[11px] font-semibold tabular-nums text-[#ffc65c]">
-              {view.scale.toFixed(1)}×
-            </span>
-          )}
-
-          <button
-            type="button"
-            onClick={() => adjustZoom(0.3)}
-            disabled={view.scale >= MAX_ZOOM - 0.01}
-            aria-label="Zoom in"
-            title="Zoom in"
-            className="inline-flex h-8 w-8 items-center justify-center rounded-full text-[#fbf3e4] transition hover:bg-white/10 hover:text-[#ffc65c] disabled:opacity-30"
-          >
-            <Plus className="h-3.5 w-3.5" />
-          </button>
-
-          {isZoomedOrPanned && (
-            <button
-              type="button"
-              onClick={resetCamera}
-              aria-label="Reset camera view"
-              title="Reset view"
-              className="inline-flex h-8 w-8 items-center justify-center rounded-full border-l border-white/10 text-[#dfd5c3] transition hover:bg-white/10 hover:text-[#ffc65c]"
-            >
-              <Maximize2 className="h-3.5 w-3.5" />
-            </button>
-          )}
-        </div>
       )}
 
       {/* Bottom Lantern & Mycelium Room Path */}
