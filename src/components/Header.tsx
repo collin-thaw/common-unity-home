@@ -4,9 +4,13 @@ import { useVisualWorld } from '../context/ThemeContext';
 
 interface HeaderProps {
   floating?: boolean;
+  networkUrl?: string;
 }
 
-export function Header({ floating = false }: HeaderProps) {
+export function Header({
+  floating = false,
+  networkUrl = 'https://commonnetwork.netlify.app',
+}: HeaderProps) {
   const { world, toggleWorld } = useVisualWorld();
   const location = useLocation();
   const isHearth = world === 'hearthlight';
@@ -14,53 +18,27 @@ export function Header({ floating = false }: HeaderProps) {
   if (floating) {
     return (
       <header className="pointer-events-none fixed left-0 right-0 top-0 z-40 px-4 py-3.5 sm:px-7 sm:py-4">
-        <div className="mx-auto flex max-w-6xl items-center justify-between">
-          <Link
-            to="/"
-            className="pointer-events-auto group inline-flex items-center gap-2.5 rounded-full border border-[#fbf3e4]/15 bg-[#0a0c18]/55 px-3.5 py-1.5 backdrop-blur-md transition hover:border-[#ffc65c]/45"
-            aria-label="Common Unity Home"
+        <div className="mx-auto flex max-w-6xl items-center justify-end">
+          <nav
+            aria-label="Primary"
+            className="pointer-events-auto flex items-center gap-2 sm:gap-2.5"
           >
-            <img
-              src="/brand/common-unity-mark.svg"
-              alt=""
-              className="h-6 w-6 transition-transform duration-300 group-hover:scale-105"
-            />
-            <span
-              className="text-sm font-medium tracking-tight text-[#fbf3e4]"
-              style={{ fontFamily: '"Young Serif", Georgia, serif' }}
+            <a
+              href={networkUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center rounded-full border border-[#7cc8ee]/35 bg-[#0a0c18]/55 px-3.5 py-1.5 text-xs font-semibold tracking-wide text-[#7cc8ee] backdrop-blur-md transition hover:border-[#7cc8ee]/75 hover:bg-[#0a0c18]/75"
             >
-              Common Unity
-            </span>
-          </Link>
+              Common Network
+            </a>
 
-          <div className="pointer-events-auto flex items-center gap-2 sm:gap-2.5">
             <Link
               to="/tour"
-              className="hidden rounded-full border border-[#fbf3e4]/15 bg-[#0a0c18]/55 px-3.5 py-1.5 text-xs font-semibold tracking-wide text-[#fbf3e4]/85 backdrop-blur-md transition hover:border-[#ffc65c]/50 hover:text-[#ffc65c] sm:inline-flex"
+              className="inline-flex items-center rounded-full border border-[#fbf3e4]/20 bg-[#0a0c18]/55 px-3.5 py-1.5 text-xs font-semibold tracking-wide text-[#fbf3e4]/90 backdrop-blur-md transition hover:border-[#ffc65c]/60 hover:text-[#ffc65c]"
             >
               Virtual Tour
             </Link>
-
-            <button
-              type="button"
-              onClick={toggleWorld}
-              aria-label={isHearth ? 'Switch to Daylight' : 'Switch to Hearthlight'}
-              title={isHearth ? 'Step into Daylight' : 'Gather in Hearthlight'}
-              className="inline-flex items-center gap-2 rounded-full border border-[#fbf3e4]/20 bg-[#0a0c18]/60 px-3.5 py-1.5 text-xs font-semibold tracking-wide text-[#fbf3e4] shadow-lg backdrop-blur-md transition hover:border-[#ffc65c]/60"
-            >
-              {isHearth ? (
-                <>
-                  <Flame className="h-3.5 w-3.5 text-[#ffc65c]" />
-                  <span>Hearthlight</span>
-                </>
-              ) : (
-                <>
-                  <Sun className="h-3.5 w-3.5 text-[#ffc65c]" />
-                  <span>Daylight</span>
-                </>
-              )}
-            </button>
-          </div>
+          </nav>
         </div>
       </header>
     );

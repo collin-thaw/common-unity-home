@@ -6,18 +6,18 @@
   },
   "hero": {
     "eyebrow": "Held in Common",
-    "headline": "Welcome Home.",
-    "subhead": "Common Unity is the living pulse of our neighborhood—one shared gathering ground for local food, real craft, nature, story, dance, and play, where everyone walks in like family.",
+    "headline": "Welcome Home",
+    "subhead": "",
     "primaryCtaLabel": "Explore the Common Network",
     "primaryCtaUrl": "https://commonnetwork.netlify.app",
     "tourCtaLabel": "Take the Tour"
   },
   "whyWeGather": {
     "heading": "Find your way home.",
-    "body": "From the first fires to the front porch, people have always had a place to gather, eat, tell stories, and feel like family. Laugh with strangers, make something with your own hands, and linger long after you planned to leave.",
-    "lighthousePrefix": "We call the cafés, farms, studios, porches, and people keeping that warmth glowing",
-    "lighthouseTerm": "Lighthouses",
-    "lighthouseSuffix": "—lighting our path back home to each other.",
+    "body": "From the first fires to the front porch, people have always had a place to gather, eat, tell stories and feel like family.\n\nLaugh with strangers, make something you never knew you could, and stay long after you meant to leave.",
+    "lighthousePrefix": "",
+    "lighthouseTerm": "",
+    "lighthouseSuffix": "",
     "leadWord": "Come"
   },
   "logoi": [

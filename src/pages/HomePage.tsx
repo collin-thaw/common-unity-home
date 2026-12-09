@@ -51,7 +51,7 @@ export function HomePage() {
 
   return (
     <div className="cu-landing">
-      <Header floating />
+      <Header floating networkUrl={data.hero.primaryCtaUrl} />
 
       {/* 1. HERO — Full-bleed yard.jpg front porch */}
       <section className="cu-hero" id="top">
@@ -76,7 +76,6 @@ export function HomePage() {
           />
           <h1 className="cu-hero-title">{data.site.name}</h1>
           <p className="cu-hero-tag">{data.hero.headline}</p>
-          <p className="cu-hero-sub">{data.hero.subhead}</p>
 
           <div className="cu-hero-ctas">
             <a
@@ -99,21 +98,6 @@ export function HomePage() {
                 <path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z" />
               </svg>
             </a>
-
-            <Link className="cu-btn primary" to={data.commonFund.tourLinkPath}>
-              <span>{data.hero.tourCtaLabel || 'Take the Tour'}</span>
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2.2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M5 12h14M13 6l6 6-6 6" />
-              </svg>
-            </Link>
           </div>
         </div>
 
@@ -138,7 +122,7 @@ export function HomePage() {
       </section>
 
       <main>
-        {/* 2. WHY WE GATHER — Full-bleed fire.jpg + Lighthouses + Rotating Expandable "Come ___" Logoi Cards */}
+        {/* 2. WHY WE GATHER — Full-bleed fire.jpg + Rotating Expandable "Come ___" Logoi Cards */}
         <section className="cu-band cu-why" id="why">
           <div
             className="cu-photo"
@@ -153,14 +137,18 @@ export function HomePage() {
           <div className="cu-wash cu-wash-why" aria-hidden="true" />
           <div className="cu-wrap">
             <div className="cu-why-copy">
-              <p className="cu-eyebrow">Why We Gather</p>
+              <p className="cu-eyebrow">Why We&apos;re Here</p>
               <h2>{data.whyWeGather.heading}</h2>
-              <p className="cu-why-prose">{data.whyWeGather.body}</p>
-              <p className="cu-why-lighthouse">
-                {data.whyWeGather.lighthousePrefix}{' '}
-                <strong>{data.whyWeGather.lighthouseTerm}</strong>
-                {data.whyWeGather.lighthouseSuffix}
-              </p>
+              <div className="cu-why-prose-group">
+                {data.whyWeGather.body
+                  .split(/\n{2,}/)
+                  .filter(Boolean)
+                  .map((paragraph, idx) => (
+                    <p key={idx} className="cu-why-prose">
+                      {paragraph}
+                    </p>
+                  ))}
+              </div>
 
               <ComeRotator
                 logoi={logoi}
