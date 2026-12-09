@@ -1,13 +1,23 @@
 /* ==========================================================================
    Common Unity — Lighthouse Virtual Tour Styles
-   Midnight-navy lantern glass, pulsating flame hotspots, radial spotlight,
-   and playful spring-eased story cards.
+   Official Night (#0f1326), Lantern Gold (#ffc65c), Ember (#ff8a4c),
+   Cinematic Camera Journey, Focused Spotlight & Option D Arch Window Modal.
    ========================================================================== */
 
 .cu-tour-root {
   background-color: var(--cu-bg);
   color: var(--cu-cream);
   font-family: var(--cu-font-sans);
+}
+
+/* Smooth cinematic camera wrapper (image + spotlight + hotspots move as one) */
+.cu-stage-camera {
+  position: relative;
+  height: 100%;
+  width: 100%;
+  transform-origin: 50% 50%;
+  transition: transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
 }
 
 /* Light, airy edge whisper when browsing freely (never darkens the art) */
@@ -22,12 +32,12 @@
   transition: opacity 420ms ease;
 }
 
-/* Warm radial spotlight that illuminates the active story vignette */
+/* Focused radial spotlight illuminating the active story while dimming the rest */
 .cu-tour-spotlight {
   pointer-events: none;
   position: absolute;
   inset: 0;
-  transition: opacity 420ms var(--cu-ease-spring);
+  transition: opacity 480ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* ==========================================================================
@@ -37,11 +47,11 @@
 @keyframes cuFlameBreath {
   0%, 100% {
     transform: scale(0.92);
-    opacity: 0.72;
+    opacity: 0.75;
   }
   50% {
-    transform: scale(1.58);
-    opacity: 0.18;
+    transform: scale(1.62);
+    opacity: 0.16;
   }
 }
 
@@ -49,22 +59,22 @@
   0%, 100% {
     transform: scale(1) translateY(0px);
     box-shadow:
-      0 0 12px 3px rgba(255, 198, 92, 0.85),
-      0 0 26px 8px rgba(242, 140, 69, 0.5),
+      0 0 12px 3px rgba(255, 198, 92, 0.88),
+      0 0 26px 8px rgba(255, 138, 76, 0.52),
       inset 0 0 6px rgba(255, 252, 232, 0.95);
   }
   33% {
-    transform: scale(1.07) translateY(-0.5px);
+    transform: scale(1.08) translateY(-0.5px);
     box-shadow:
-      0 0 16px 5px rgba(255, 224, 148, 0.95),
-      0 0 34px 11px rgba(242, 140, 69, 0.62),
+      0 0 16px 5px rgba(255, 224, 148, 0.96),
+      0 0 34px 11px rgba(255, 138, 76, 0.64),
       inset 0 0 8px rgba(255, 255, 245, 1);
   }
   68% {
     transform: scale(0.97) translateY(0.5px);
     box-shadow:
-      0 0 11px 3px rgba(255, 198, 92, 0.78),
-      0 0 22px 6px rgba(242, 140, 69, 0.44),
+      0 0 11px 3px rgba(255, 198, 92, 0.8),
+      0 0 22px 6px rgba(255, 138, 76, 0.46),
       inset 0 0 5px rgba(255, 248, 220, 0.9);
   }
 }
@@ -72,10 +82,10 @@
 @keyframes cuFlameActiveRing {
   0%, 100% {
     transform: scale(1);
-    opacity: 0.9;
+    opacity: 0.92;
   }
   50% {
-    transform: scale(1.85);
+    transform: scale(1.9);
     opacity: 0;
   }
 }
@@ -87,9 +97,9 @@
   border-radius: 9999px;
   background: radial-gradient(
     circle,
-    rgba(255, 214, 118, 0.7) 0%,
-    rgba(242, 140, 69, 0.36) 48%,
-    rgba(242, 140, 69, 0) 76%
+    rgba(255, 214, 118, 0.72) 0%,
+    rgba(255, 138, 76, 0.38) 48%,
+    rgba(255, 138, 76, 0) 76%
   );
   animation: cuFlameBreath 2.3s ease-in-out infinite;
 }
@@ -97,7 +107,7 @@
 .cu-flame-halo--harbor {
   background: radial-gradient(
     circle,
-    rgba(124, 200, 238, 0.7) 0%,
+    rgba(124, 200, 238, 0.72) 0%,
     rgba(143, 209, 158, 0.34) 50%,
     rgba(124, 200, 238, 0) 78%
   );
@@ -108,13 +118,13 @@
   width: 20px;
   height: 20px;
   border-radius: 9999px;
-  border: 2px solid rgba(255, 250, 235, 0.95);
+  border: 2px solid rgba(255, 250, 235, 0.96);
   background: radial-gradient(
     circle at 42% 38%,
     #fffdf2 0%,
     #ffe094 36%,
     #ffc65c 68%,
-    #f28c45 100%
+    #ff8a4c 100%
   );
   animation: cuFlameFlicker 2.7s ease-in-out infinite;
   transition: transform 240ms var(--cu-ease-spring), filter 240ms ease;
@@ -126,7 +136,7 @@
     circle at 42% 38%,
     #fff6db 0%,
     #ffc65c 55%,
-    #d97834 100%
+    #e07a3d 100%
   );
   opacity: 0.92;
 }
@@ -145,9 +155,9 @@
 }
 
 .cu-flame-core--active {
-  transform: scale(1.32);
+  transform: scale(1.24);
   border-color: #ffffff;
-  filter: brightness(1.12);
+  filter: brightness(1.14);
 }
 
 .cu-flame-active-ring {
@@ -155,17 +165,17 @@
   width: 34px;
   height: 34px;
   border-radius: 9999px;
-  border: 2px solid rgba(255, 224, 148, 0.9);
+  border: 2px solid rgba(255, 224, 148, 0.92);
   animation: cuFlameActiveRing 1.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
 }
 
 /* ==========================================================================
-   Common Unity Glass Panels & Playful Story Modal
+   Common Unity Glass Panels & Option D — Lighthouse Arch Window Modal
    ========================================================================== */
 
 .cu-glass-panel {
-  background: var(--cu-surface-glass);
-  border: 1px solid var(--cu-border-subtle);
+  background: rgba(15, 19, 38, 0.84);
+  border: 1px solid rgba(251, 243, 228, 0.14);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   box-shadow: 0 14px 36px rgba(4, 6, 16, 0.45);
@@ -174,7 +184,7 @@
 @keyframes cuStoryPop {
   0% {
     opacity: 0;
-    transform: translateY(10px) scale(0.96);
+    transform: translateY(12px) scale(0.96);
   }
   100% {
     opacity: 1;
@@ -182,62 +192,75 @@
   }
 }
 
+/* Option D — Lighthouse Arch Window (Official Brand Kit) */
+.cu-arch-card {
+  position: relative;
+  border-radius: 175px 175px 28px 28px;
+  background: radial-gradient(
+    ellipse 88% 52% at 50% 6%,
+    rgba(255, 198, 92, 0.22) 0%,
+    rgba(15, 19, 38, 0.95) 56%,
+    rgba(10, 12, 24, 0.97) 100%
+  );
+  border: 1.5px solid rgba(255, 198, 92, 0.36);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  box-shadow:
+    0 28px 66px rgba(4, 6, 16, 0.72),
+    0 0 42px rgba(255, 198, 92, 0.14),
+    inset 0 1px 0 rgba(255, 240, 205, 0.18);
+  animation: cuStoryPop 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (max-width: 639px) {
+  .cu-arch-card {
+    border-radius: 36px 36px 26px 26px;
+  }
+}
+
+.cu-arch-crest {
+  position: absolute;
+  top: -21px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 9999px;
+  background: #0f1326;
+  border: 1.5px solid rgba(255, 198, 92, 0.7);
+  box-shadow: 0 0 24px rgba(255, 198, 92, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 7px;
+}
+
+/* Standard rounded lantern card for Contact / Legacy modal */
 .cu-story-card {
   position: relative;
   overflow: hidden;
-  border-radius: 26px;
+  border-radius: 28px;
   background: linear-gradient(
     155deg,
-    rgba(22, 28, 54, 0.94) 0%,
-    rgba(11, 14, 28, 0.95) 65%,
-    rgba(16, 20, 38, 0.95) 100%
+    rgba(22, 28, 54, 0.95) 0%,
+    rgba(15, 19, 38, 0.96) 65%,
+    rgba(10, 12, 24, 0.97) 100%
   );
-  border: 1px solid rgba(255, 198, 92, 0.28);
+  border: 1px solid rgba(255, 198, 92, 0.3);
   backdrop-filter: blur(24px);
   -webkit-backdrop-filter: blur(24px);
   box-shadow:
     0 26px 64px rgba(4, 6, 16, 0.68),
     0 0 36px rgba(255, 198, 92, 0.12),
     inset 0 1px 0 rgba(255, 240, 205, 0.16);
-  animation: cuStoryPop 340ms var(--cu-ease-spring) both;
+  animation: cuStoryPop 340ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-/* Warm lantern glow across the top rim of the story card */
-.cu-story-card::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: radial-gradient(
-    ellipse 80% 42% at 22% 0%,
-    rgba(255, 198, 92, 0.18) 0%,
-    rgba(124, 200, 238, 0.06) 52%,
-    transparent 100%
-  );
-}
-
-/* Subtle sparkle ornament floating in top-right of story card */
-@keyframes cuSparkleFloat {
-  0%, 100% {
-    transform: translateY(0px) rotate(0deg);
-    opacity: 0.65;
-  }
-  50% {
-    transform: translateY(-3px) rotate(8deg);
-    opacity: 1;
-  }
-}
-
-.cu-sparkle-float {
-  animation: cuSparkleFloat 4s ease-in-out infinite;
-}
-
-/* Primary lantern CTA button inside story modal */
 .cu-btn-lantern {
   background: linear-gradient(135deg, #ffe094 0%, #ffc65c 58%, #f4aa42 100%);
   color: #0a0c18;
   box-shadow: 0 8px 22px rgba(255, 198, 92, 0.34);
-  transition: transform 180ms var(--cu-ease-spring), box-shadow 180ms ease, filter 180ms ease;
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 180ms ease, filter 180ms ease;
 }
 
 .cu-btn-lantern:hover {
@@ -250,7 +273,7 @@
   background: linear-gradient(135deg, #a3dcf7 0%, #7cc8ee 100%);
   color: #0a0c18;
   box-shadow: 0 8px 22px rgba(124, 200, 238, 0.32);
-  transition: transform 180ms var(--cu-ease-spring), box-shadow 180ms ease;
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 180ms ease;
 }
 
 .cu-btn-sky:hover {
@@ -259,11 +282,13 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .cu-stage-camera,
   .cu-flame-halo,
   .cu-flame-core,
   .cu-flame-active-ring,
-  .cu-story-card,
-  .cu-sparkle-float {
+  .cu-arch-card,
+  .cu-story-card {
     animation: none;
+    transition: none;
   }
 }
