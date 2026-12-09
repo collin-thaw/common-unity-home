@@ -473,7 +473,9 @@ export function HomePage() {
               />
               <h2>{data.comeIn.heading}</h2>
               <p className="cu-lede">{data.comeIn.body}</p>
-              <p className="cu-come-who">{data.comeIn.name}</p>
+              {data.comeIn.name && (
+                <p className="cu-come-who">{data.comeIn.name}</p>
+              )}
 
               <div className="cu-come-ctas">
                 <a
@@ -544,7 +546,6 @@ export function HomePage() {
                 alt="Common Unity"
               />
               <nav aria-label="Common Unity">
-                <Link to={data.commonFund.tourLinkPath}>Light House Tour</Link>
                 <a
                   href={data.hero.primaryCtaUrl}
                   target="_blank"
@@ -552,6 +553,7 @@ export function HomePage() {
                 >
                   Common Network
                 </a>
+                <Link to={data.commonFund.tourLinkPath}>Lighthouse Tour</Link>
               </nav>
             </div>
           </footer>

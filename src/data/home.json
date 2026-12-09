@@ -13,7 +13,7 @@
     "tourCtaLabel": "Take the Tour"
   },
   "whyWeGather": {
-    "heading": "Find your way home.",
+    "heading": "You've Always Belonged",
     "body": "From the first fires to the front porch, people have always had a place to gather, eat, tell stories and feel like family.\n\nLaugh with strangers, make something you never knew you could, and stay long after you meant to leave.",
     "lighthousePrefix": "",
     "lighthouseTerm": "",
@@ -483,7 +483,7 @@
     }
   ],
   "livingMoments": {
-    "heading": "Six values, One feeling.",
+    "heading": "Six Values, One Feeling",
     "subtitle": "What We Value",
     "intro": "Everything we do, and every place we welcome in, grows from one quiet remembrance: you already belong here—always.",
     "moments": [
@@ -535,7 +535,7 @@
   },
   "commonFund": {
     "eyebrow": "Held in Common",
-    "heading": "Shaped to belong to everyone.",
+    "heading": "Shaped to Belong to Everyone",
     "lead": "Tended together by neighbors through enduring stewardship—so every gathering, tool, garden, and home stays alive for everyone.",
     "body": "The Common Fund gathers financial care, open seats at community tables and workshops, shared tools, gardens, skills, open land, and homes gifted into enduring Living Commons. Every contribution keeps the porch light glowing for generations to come.",
     "pillars": [
@@ -580,9 +580,9 @@
     }
   },
   "comeIn": {
-    "heading": "Come in.",
+    "heading": "Come In",
     "body": "If any of this stirs something in you, I'd love to hear from you. Questions, ideas, offers of help, or just a hello.",
-    "name": "Collin Thaw",
+    "name": "",
     "email": "collinthaw@gmail.com",
     "phone": "203-536-7075"
   },
