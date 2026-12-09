@@ -2,6 +2,25 @@ export interface LivingMoment {
   id: string;
   title: string;
   description: string;
+  img?: string;
+  pos?: string;
+}
+
+export interface LogosGathering {
+  title: string;
+  line: string;
+  art: string;
+  img?: string;
+  with: string[];
+}
+
+export interface LogosItem {
+  id: string;
+  name: string;
+  color: string;
+  blurb: string;
+  phrases: string[];
+  gatherings: LogosGathering[];
 }
 
 export interface HomeData {
@@ -16,6 +35,7 @@ export interface HomeData {
     subhead: string;
     primaryCtaLabel: string;
     primaryCtaUrl: string;
+    tourCtaLabel?: string;
   };
   whyWeGather: {
     heading: string;
@@ -23,7 +43,9 @@ export interface HomeData {
     lighthousePrefix: string;
     lighthouseTerm: string;
     lighthouseSuffix: string;
+    leadWord?: string;
   };
+  logoi?: LogosItem[];
   livingMoments: {
     heading: string;
     subtitle: string;
@@ -38,6 +60,9 @@ export interface HomeData {
     pillars: string[];
     tourLinkLabel: string;
     tourLinkPath: string;
+    sanctuaryTag?: string;
+    sanctuaryHeading?: string;
+    sanctuaryBody?: string;
     legacyPrompt: string;
     legacyModal: {
       heading: string;

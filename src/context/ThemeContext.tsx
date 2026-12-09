@@ -20,7 +20,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     } catch {
       // Ignore storage access restrictions
     }
-    return 'daylight';
+    return 'hearthlight';
   });
 
   useEffect(() => {

@@ -9,15 +9,479 @@
     "headline": "Welcome Home.",
     "subhead": "Common Unity is the living pulse of our neighborhood—one shared gathering ground for local food, real craft, nature, story, dance, and play, where everyone walks in like family.",
     "primaryCtaLabel": "Explore the Common Network",
-    "primaryCtaUrl": "https://commonnetwork.netlify.app"
+    "primaryCtaUrl": "https://commonnetwork.netlify.app",
+    "tourCtaLabel": "Take the Tour"
   },
   "whyWeGather": {
-    "heading": "Why We Gather",
+    "heading": "Find your way home.",
     "body": "From the first fires to the front porch, people have always had a place to gather, eat, tell stories, and feel like family. Laugh with strangers, make something with your own hands, and linger long after you planned to leave.",
     "lighthousePrefix": "We call the cafés, farms, studios, porches, and people keeping that warmth glowing",
     "lighthouseTerm": "Lighthouses",
-    "lighthouseSuffix": "—lighting our path back home to each other."
+    "lighthouseSuffix": "—lighting our path back home to each other.",
+    "leadWord": "Come"
   },
+  "logoi": [
+    {
+      "id": "threads",
+      "name": "Common Threads",
+      "color": "#a23b4b",
+      "blurb": "Sewing, mending, and upcycling: giving every piece a second life, and a new story to tell.",
+      "phrases": [
+        "stitch something new from something worn."
+      ],
+      "gatherings": [
+        {
+          "title": "Common Threads Thursdays",
+          "line": "Bring old favorites (or just yourself), and make something new to keep or share.",
+          "art": "thread",
+          "with": []
+        },
+        {
+          "title": "Clothing Swaps",
+          "line": "Trade the back of your closet for something remixed you'll love.",
+          "art": "hanger",
+          "with": []
+        },
+        {
+          "title": "Mend & Blend",
+          "line": "Mend a favorite piece, blend a smoothie, and share whatever's on your heart.",
+          "art": "needle",
+          "with": []
+        },
+        {
+          "title": "Second Stories",
+          "line": "Pieces reimagined here, showcased all through the house, at local markets, and at Lighthouses across the Common Network.",
+          "art": "tag",
+          "with": []
+        }
+      ]
+    },
+    {
+      "id": "nature",
+      "name": "Common Nature",
+      "color": "#3f9a55",
+      "blurb": "Gardens, yards, and wild corners right where we live, because the land we tend is part of us.",
+      "phrases": [
+        "sleep under the stars.",
+        "plant a garden you'll eat from."
+      ],
+      "gatherings": [
+        {
+          "title": "Seed to Supper",
+          "line": "Garden in the morning, then make a meal from what you picked.",
+          "art": "sprout",
+          "with": ["table"]
+        },
+        {
+          "title": "Yard by Yard",
+          "line": "Visit neighbors' gardens, swap tips, and help each other tend.",
+          "art": "boot",
+          "with": []
+        },
+        {
+          "title": "Garden Dreaming",
+          "line": "Paint, sketch, and plan the garden you want, with neighbors to help plant it.",
+          "art": "palette",
+          "with": ["creations"]
+        },
+        {
+          "title": "Bloom Days",
+          "line": "Turn a quiet corner of town into a living garden, with a mural to match.",
+          "art": "seed",
+          "with": ["creations"]
+        },
+        {
+          "title": "Wild Walks",
+          "line": "Meet the trees, birds, and trails living right around the corner.",
+          "art": "boot",
+          "with": []
+        },
+        {
+          "title": "Grow Where You Are",
+          "line": "Outdoor classrooms for schools, and living gardens for local workplaces, indoors and out.",
+          "art": "sprout",
+          "with": []
+        },
+        {
+          "title": "Nights Under the Stars",
+          "line": "Every summer Saturday: tents in the garden, a special guest, and birdsong at dawn.",
+          "art": "tent",
+          "with": []
+        },
+        {
+          "title": "Seed Swaps",
+          "line": "Bring seeds, take seeds, and share in each other's growth.",
+          "art": "seed",
+          "with": []
+        },
+        {
+          "title": "Farmers & Makers Market",
+          "line": "Three mornings a week and one Moonlit Market night, local farmers and growers set up beside the makers, from the front lawn to the greenhouse.",
+          "art": "bowl",
+          "with": ["creations"]
+        }
+      ]
+    },
+    {
+      "id": "club",
+      "name": "Commons Club",
+      "color": "#1f97a8",
+      "blurb": "The lights dim, the room leans in, and your neighbor steps up to the mic. Music, laughter, stories, and film—the kind of show you'd usually drive to the city for, right here at home.",
+      "phrases": [
+        "sit three feet from the band.",
+        "laugh until your sides hurt."
+      ],
+      "gatherings": [
+        {
+          "title": "Firefly Sessions",
+          "art": "guitar",
+          "with": [],
+          "line": "Intimate concerts, close enough to catch the glow: candlelit strings, songwriters in the round, cello after dark, and more."
+        },
+        {
+          "title": "Lighten Up",
+          "art": "mic",
+          "with": [],
+          "line": "Local comics, one little stage, and a room that laughs together until the week lifts off your shoulders."
+        },
+        {
+          "title": "Pop-Up Cinema",
+          "art": "film",
+          "with": [],
+          "line": "Films under the stars in the garden all summer, and blanket forts by the fire all winter."
+        },
+        {
+          "title": "The Butterfly Effect",
+          "art": "heart",
+          "with": [],
+          "line": "Share a song, a poem, or a story. Every brave turn gives the next person courage, and the cheers build all night."
+        },
+        {
+          "title": "Dance Card",
+          "art": "circle",
+          "with": [],
+          "line": "Salsa one week, swing the next. A neighbor teaches the steps, then the floor opens and your card fills up."
+        },
+        {
+          "title": "Uncommon Knowledge",
+          "art": "dice",
+          "with": ["play"],
+          "line": "Trivia built to stump the room. Bring your team and your strangest facts."
+        },
+        {
+          "title": "Light Bulb",
+          "art": "lantern",
+          "with": [],
+          "line": "Neighbors and guests share the idea that lit them up, and you leave with your own bulb glowing."
+        }
+      ]
+    },
+    {
+      "id": "table",
+      "name": "Common Table",
+      "color": "#c8323f",
+      "blurb": "Come hungry, leave full (and with a few new friends). Food grown here, cooked together, and shared with love. Whenever the tables come out, there's room for one more and always enough to go around.",
+      "phrases": [
+        "pull up a chair, there's always room.",
+        "bring a dish and the story behind it.",
+        "cook a family recipe, and keep its story alive for generations."
+      ],
+      "gatherings": [
+        {
+          "title": "The Common Table",
+          "art": "feast",
+          "line": "Our weekly community table, pay what you can. Food from the garden, cooked by whoever shows up to cook, with room for one more.",
+          "with": []
+        },
+        {
+          "title": "Season's Feasts",
+          "art": "lantern",
+          "line": "Four big nights a year, one for each turn of the season: First Greens, Midsummer, Harvest, and Candlelight.",
+          "with": ["nature"]
+        },
+        {
+          "title": "Grandma's Kitchen",
+          "art": "pot",
+          "line": "Neighbors teach the family recipes they know by heart, a pinch of this and a handful of that, so every one lives on.",
+          "with": []
+        },
+        {
+          "title": "Dish & Tell",
+          "art": "bowl",
+          "line": "Bring a dish and tell the story behind it: who made it first, where it comes from, and why it matters.",
+          "with": []
+        },
+        {
+          "title": "Passport Plates",
+          "art": "book",
+          "line": "Each month a neighbor cooks the food of their homeland or their grandparents' kitchen. Get your passport stamped at every one.",
+          "with": []
+        },
+        {
+          "title": "Mystery Basket Cook-Off",
+          "art": "chef",
+          "line": "Chefs and neighbors team up with a surprise basket from the garden, cook in front of the crowd, and everyone tastes.",
+          "with": ["club"]
+        },
+        {
+          "title": "Jam Session",
+          "art": "sprout",
+          "line": "Canning, pickling, and preserving all year long. Jars go home with you and onto the shared shelf.",
+          "with": ["nature"]
+        },
+        {
+          "title": "Fork & Fiddle",
+          "art": "guitar",
+          "line": "Musicians stroll between the tables while we eat, and by dessert the whole table is singing.",
+          "with": ["club"]
+        },
+        {
+          "title": "Kitchen Sprouts",
+          "art": "kite",
+          "line": "After school, kids cook with what they picked and top their own pizzas from the garden.",
+          "with": ["play"]
+        }
+      ]
+    },
+    {
+      "id": "creations",
+      "name": "Common Creations",
+      "color": "#9b4fd1",
+      "blurb": "Paint, sculpt, stitch, write, and play: a pop-up art studio that appears all around town, until (and long after) the first Light House opens.",
+      "phrases": [
+        "make the mug you'll drink from every morning.",
+        "paint, sketch, and blend into the flow."
+      ],
+      "gatherings": [
+        {
+          "title": "Art à la Carte",
+          "line": "Pick something off the menu, any day: watercolors, pastels, oils, clay, journals, scrapbooks, LEGO, puzzles, and more.",
+          "art": "palette",
+          "with": []
+        },
+        {
+          "title": "Side by Side",
+          "line": "Guided classes with artists and enthusiastic locals, then come back anytime to keep playing with what you learned.",
+          "art": "canvas",
+          "with": []
+        },
+        {
+          "title": "Paint & Sip",
+          "line": "Coffee and tea in the morning; wine, cocktails, and mocktails at night.",
+          "art": "mug",
+          "with": ["grounds"]
+        },
+        {
+          "title": "Clay Play",
+          "line": "Mugs, bowls, and the occasional dinosaur: shape it, fire it, then paint it.",
+          "art": "clay",
+          "with": []
+        },
+        {
+          "title": "Lather & Light",
+          "line": "Swirl your own soaps and pour your own candles, scented with herbs from the garden.",
+          "art": "lantern",
+          "with": []
+        },
+        {
+          "title": "Chalk It Up",
+          "art": "chat",
+          "with": [],
+          "line": "Chalkboard walls in rooms all through the house, open to everyone. Doodle, answer the question of the week, or leave a note for whoever comes next."
+        },
+        {
+          "title": "Found & Reimagined Art",
+          "art": "boot",
+          "with": ["nature"],
+          "line": "Steward a beach, park, or roadside with Common Nature, then turn what we gather into art: skateboard decks, driftwood, old signs, and more."
+        },
+        {
+          "title": "Maker Markets",
+          "line": "Pieces made under her roof fill every room, always for sale, and a few times a week local artists and makers bring their own.",
+          "art": "tag",
+          "with": []
+        },
+        {
+          "title": "Little Makers",
+          "line": "After school, kids paint, build, and add their own section to the mural slowly covering the whole house.",
+          "art": "kite",
+          "with": ["play"]
+        },
+        {
+          "title": "Boomerang Bags",
+          "line": "Sew reusable bags from donated fabric for anyone to borrow and bring back.",
+          "art": "needle",
+          "with": ["threads"]
+        }
+      ]
+    },
+    {
+      "id": "play",
+      "name": "Common Play",
+      "color": "#e05aa6",
+      "blurb": "Tag, you're it! Games, sports, and joyful ideas for every age, where grandparents race grandkids and everyone gets to play. Come for the fun, leave a better sport.",
+      "phrases": [
+        "play like a kid again."
+      ],
+      "gatherings": [
+        {
+          "title": "Good Sport League",
+          "art": "ball",
+          "line": "Teams for every age, from 4 to grown-ups: girls, boys, and co-ed. We train the sport and the three C's: Character, Confidence, and Composure.",
+          "with": []
+        },
+        {
+          "title": "Game Changers",
+          "art": "heart",
+          "line": "After school, games that teach kids to lead kindly, play with grace, and keep their cool. The Good Sport spirit, open to all.",
+          "with": []
+        },
+        {
+          "title": "Come Out & Play",
+          "art": "kite",
+          "line": "Frisbee, kickball, four square, and soccer on the lawn. Whoever shows up plays.",
+          "with": []
+        },
+        {
+          "title": "Board Silly",
+          "art": "dice",
+          "line": "Board games, cards, and puzzles for every age, on Friday nights in the café.",
+          "with": ["grounds"]
+        },
+        {
+          "title": "Bragging Rights",
+          "art": "paddle",
+          "line": "Monthly ping-pong, cornhole, and chess tournaments. The winner keeps a goofy handmade trophy until next month.",
+          "with": []
+        },
+        {
+          "title": "Big Kid Recess",
+          "art": "circle",
+          "line": "Recess for grown-ups: kickball, four square, and tag after work. Come back a little lighter.",
+          "with": []
+        },
+        {
+          "title": "Generational Games",
+          "art": "boot",
+          "line": "Relay races, tug-of-war, and egg-and-spoon, with grandparents and grandkids cheering each other on.",
+          "with": []
+        },
+        {
+          "title": "Capture the Glow",
+          "art": "lantern",
+          "line": "Capture the flag and hide-and-seek at dusk, lit up with glow sticks, for kids and grown-ups alike.",
+          "with": []
+        }
+      ]
+    },
+    {
+      "id": "hearth",
+      "name": "Common Hearth",
+      "color": "#d99a12",
+      "blurb": "The glowing heart of Common Unity. Around the fire we trade stories, welcome the seasons, and make room for whatever the day brought: the laughter, the reflection, and everything in between.",
+      "phrases": [
+        "tell stories around the fire."
+      ],
+      "gatherings": [
+        {
+          "title": "Ember Hour",
+          "art": "fire",
+          "line": "Every evening at dusk the fire gets lit, and whoever wanders out is the circle. S'mores, a guitar, and stories.",
+          "with": []
+        },
+        {
+          "title": "Once Upon a Fire",
+          "art": "book",
+          "line": "Elders and kids trade folk tales, family stories, and tall tales by the fire.",
+          "with": []
+        },
+        {
+          "title": "Full Moon Fires",
+          "art": "lantern",
+          "line": "One fire a month, named for that month's moon: Wolf Moon, Pink Moon, Strawberry Moon, Harvest Moon, and more.",
+          "with": []
+        },
+        {
+          "title": "Heartbeat",
+          "art": "heart",
+          "line": "A monthly drum circle by the fire. The stumps double as seats, and every heartbeat belongs.",
+          "with": []
+        },
+        {
+          "title": "Every Voice",
+          "art": "circle",
+          "line": "Once a month the whole community sits in circle: what's blooming, what's needed, and what we'll build next.",
+          "with": []
+        },
+        {
+          "title": "Love Lingers",
+          "art": "chat",
+          "line": "Love stays with us through every season. Bring what you're carrying, and we'll hold it together.",
+          "with": []
+        },
+        {
+          "title": "Brothers' Keep",
+          "art": "lantern",
+          "line": "A men's circle. Show up as you are, speak what's true, and leave with brothers in your corner.",
+          "with": []
+        },
+        {
+          "title": "Sisters' Keep",
+          "art": "lantern",
+          "line": "A women's circle. Tea, candlelight, and a room of women who listen, laugh, and lift each other up.",
+          "with": []
+        }
+      ]
+    },
+    {
+      "id": "grounds",
+      "name": "Common Grounds",
+      "color": "#c47a35",
+      "blurb": "Cafés that feel like your living room.",
+      "phrases": [
+        "stay as long as you like.",
+        "meet your neighbors over a good cup of coffee."
+      ],
+      "gatherings": [
+        {
+          "title": "Slow Sundays",
+          "line": "Slow mornings every day, and puzzles and games to share on Sundays.",
+          "art": "book",
+          "with": ["play"]
+        },
+        {
+          "title": "Grounded Beans",
+          "line": "Taste coffees from small farms and hear the story behind each cup.",
+          "art": "mug",
+          "with": []
+        },
+        {
+          "title": "Fire & Stone Coffee",
+          "line": "Roast over an open flame, grind on stone, and make coffee the slow way.",
+          "art": "fire",
+          "with": []
+        },
+        {
+          "title": "Pass the Cup",
+          "line": "Pay what you can, or buy the next cup and make a new friend.",
+          "art": "heart",
+          "with": []
+        },
+        {
+          "title": "The Common Preserve",
+          "line": "Plant your seed-paper coffee sleeve and help grow the Common Preserve.",
+          "art": "sprout",
+          "with": ["nature"]
+        },
+        {
+          "title": "Grandfriends Morning",
+          "line": "Little ones and grandparents together, with slow coffee for the grown-ups.",
+          "art": "kite",
+          "with": ["play"]
+        }
+      ]
+    }
+  ],
   "livingMoments": {
     "heading": "What You Feel When You Walk In",
     "subtitle": "The Six Living Moments",
@@ -25,32 +489,44 @@
       {
         "id": "family",
         "title": "Family",
-        "description": "Kids laughing beside grandparents, names remembered at the door, and a warm seat waiting for you."
+        "description": "Kids laughing beside grandparents, names remembered at the door, and a warm seat waiting for you.",
+        "img": "/tour/club-day.jpg",
+        "pos": "45% 88%"
       },
       {
         "id": "neighbors",
         "title": "Neighbors",
-        "description": "Kinship with everyone who shares this place—people, trees, pollinators, rivers, and paws alike."
+        "description": "Kinship with everyone who shares this place—people, trees, pollinators, rivers, and paws alike.",
+        "img": "/tour/garden-day.jpg",
+        "pos": "50% 88%"
       },
       {
         "id": "rooted",
         "title": "Rooted",
-        "description": "Grown in local soil, shaped by local hands, and poured right back into the town we love."
+        "description": "Grown in local soil, shaped by local hands, and poured right back into the town we love.",
+        "img": "/tour/corridor.jpg",
+        "pos": "50% 88%"
       },
       {
         "id": "heart",
         "title": "Heart",
-        "description": "Tended by real people who show up out of genuine care and love for the folks they serve."
+        "description": "Tended by real people who show up out of genuine care and love for the folks they serve.",
+        "img": "/tour/grounds.jpg",
+        "pos": "42% 88%"
       },
       {
         "id": "fun",
         "title": "Fun",
-        "description": "Pure inner-child play, live music, paint on your hands, and staying an hour longer than you planned."
+        "description": "Pure inner-child play, live music, paint on your hands, and staying an hour longer than you planned.",
+        "img": "/tour/club-night.jpg",
+        "pos": "50% 88%"
       },
       {
         "id": "flourish",
         "title": "Flourish",
-        "description": "Artists, farmers, makers, and dreamers thriving together, richly sustained by the community they nourish."
+        "description": "Artists, farmers, makers, and dreamers thriving together, richly sustained by the community they nourish.",
+        "img": "/tour/creations.jpg",
+        "pos": "50% 88%"
       }
     ],
     "closingPrefix": "Six expressions, one living heart:",
@@ -65,6 +541,9 @@
       "Shared tools, gardens, kitchens, and living skills",
       "Open land and homes tended in enduring stewardship"
     ],
+    "sanctuaryTag": "Light Houses & Commons",
+    "sanctuaryHeading": "A Shared Neighborhood Sanctuary",
+    "sanctuaryBody": "A Light House is a home in town held in enduring stewardship for the whole neighborhood: a café, a creative studio, a garden, a shared kitchen, and a fire where every room invites you in. Commons are the connective tissue between them on open land—regenerative gardens, camping, hands-on classes, and summer camps.",
     "tourLinkLabel": "Walk through what a shared neighborhood sanctuary looks like →",
     "tourLinkPath": "/tour",
     "legacyPrompt": "Have a home or land with a story? Leave a light on.",
@@ -78,7 +557,7 @@
     }
   },
   "comeIn": {
-    "heading": "Come In",
+    "heading": "Come in.",
     "body": "If any of this stirs something in you, I'd love to hear from you. Questions, ideas, offers of help, or just a hello.",
     "name": "Collin Thaw",
     "email": "collinthaw@gmail.com",
