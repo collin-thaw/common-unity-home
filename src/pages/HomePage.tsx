@@ -3,7 +3,6 @@ import type { CSSProperties } from 'react';
 import { Link } from 'react-router-dom';
 import homeContent from '../data/home.json';
 import type { HomeData, LogosItem } from '../types/content';
-import { Header } from '../components/Header';
 import { ComeRotator } from '../components/ComeRotator';
 import { LogosModal } from '../components/LogosModal';
 import { MyceliumField } from '../components/MyceliumField';
@@ -61,7 +60,6 @@ export function HomePage() {
     <div className="cu-landing">
       {/* 1. HERO — Full-bleed yard.jpg front porch */}
       <section className="cu-hero" id="top">
-        <Header floating networkUrl={data.hero.primaryCtaUrl} />
         <div
           className="cu-photo"
           style={
