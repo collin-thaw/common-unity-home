@@ -49,11 +49,13 @@ export interface HomeData {
   livingMoments: {
     heading: string;
     subtitle: string;
+    intro?: string;
     moments: LivingMoment[];
     closingPrefix: string;
     closingHighlight: string;
   };
   commonFund: {
+    eyebrow?: string;
     heading: string;
     lead: string;
     body: string;
@@ -63,6 +65,25 @@ export interface HomeData {
     sanctuaryTag?: string;
     sanctuaryHeading?: string;
     sanctuaryBody?: string;
+    networkWing?: {
+      tag: string;
+      title: string;
+      body: string;
+      pills: string[];
+      ctaLabel: string;
+    };
+    fundWing?: {
+      tag: string;
+      title: string;
+      body: string;
+      pills: string[];
+      ctaLabel: string;
+    };
+    structurePrompt?: string;
+    structureModal?: {
+      heading: string;
+      paragraphs: string[];
+    };
     legacyPrompt: string;
     legacyModal: {
       heading: string;

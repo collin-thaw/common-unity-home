@@ -22,9 +22,13 @@ const FALLBACK_IMAGES = [
 export function HomePage() {
   const [selectedLogos, setSelectedLogos] = useState<LogosItem | null>(null);
   const [legacyOpen, setLegacyOpen] = useState(false);
+  const [structureOpen, setStructureOpen] = useState(false);
 
   const logoi = data.logoi || [];
   const phoneDigits = data.comeIn.phone.replace(/\D/g, '').replace(/^1/, '');
+  const networkWing = data.commonFund.networkWing;
+  const fundWing = data.commonFund.fundWing;
+  const structureModal = data.commonFund.structureModal;
 
   useEffect(() => {
     document.title = `${data.site.name} — ${data.hero.headline}`;
@@ -39,9 +43,12 @@ export function HomePage() {
   }, []);
 
   useEffect(() => {
-    if (!legacyOpen) return;
+    if (!legacyOpen && !structureOpen) return;
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setLegacyOpen(false);
+      if (e.key === 'Escape') {
+        setLegacyOpen(false);
+        setStructureOpen(false);
+      }
     };
     document.body.style.overflow = 'hidden';
     window.addEventListener('keydown', onKeyDown);
@@ -49,7 +56,7 @@ export function HomePage() {
       document.body.style.overflow = '';
       window.removeEventListener('keydown', onKeyDown);
     };
-  }, [legacyOpen]);
+  }, [legacyOpen, structureOpen]);
 
   const scrollToSection = (id: string) => {
     const el = document.getElementById(id);
@@ -158,7 +165,7 @@ export function HomePage() {
               <ComeRotator
                 logoi={logoi}
                 leadWord={data.whyWeGather.leadWord || 'Come'}
-                paused={Boolean(selectedLogos) || legacyOpen}
+                paused={Boolean(selectedLogos) || legacyOpen || structureOpen}
                 onSelectLogos={setSelectedLogos}
               />
             </div>
@@ -186,12 +193,15 @@ export function HomePage() {
 
         {/* CONTINUOUS MYCELIUM + FIREFLIES FIELD */}
         <MyceliumField>
-          {/* 3. SIX LIVING MOMENTS — Photo-backed 3x2 grid */}
+          {/* 3. SIX VALUES — One-screen responsive photo-backed grid */}
           <section className="cu-band cu-values" id="values">
             <div className="cu-wrap">
               <div className="cu-section-head">
                 <p className="cu-eyebrow">{data.livingMoments.subtitle}</p>
                 <h2>{data.livingMoments.heading}</h2>
+                {data.livingMoments.intro && (
+                  <p className="cu-lede">{data.livingMoments.intro}</p>
+                )}
               </div>
 
               <ol className="cu-value-grid">
@@ -222,67 +232,148 @@ export function HomePage() {
                   );
                 })}
               </ol>
-
-              <p className="cu-values-closing">
-                {data.livingMoments.closingPrefix}{' '}
-                <span>{data.livingMoments.closingHighlight}</span>
-              </p>
             </div>
+
+            <button
+              type="button"
+              className="cu-scroll-cue"
+              aria-label="Scroll to Held in Common"
+              onClick={() => scrollToSection('fund')}
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M6 9l6 6 6-6" />
+              </svg>
+            </button>
           </section>
 
-          {/* 4. THE COMMON FUND & SHARED NEIGHBORHOOD SANCTUARY */}
+          {/* 4. TWO HEARTS, HELD IN COMMON — Lantern Hub + Flowing Mycelium + Panoramic Twilight Window */}
           <section className="cu-band cu-ways" id="fund">
-            <div className="cu-wrap">
-              <div className="cu-section-head">
-                <p className="cu-eyebrow">Held in Common</p>
+            <div className="cu-wrap cu-ways-wrap">
+              <div className="cu-section-head cu-ways-head">
+                <p className="cu-eyebrow">
+                  {data.commonFund.eyebrow || 'Held in Common'}
+                </p>
                 <h2>{data.commonFund.heading}</h2>
                 <p className="cu-lede">{data.commonFund.lead}</p>
               </div>
 
-              <div className="cu-way-grid">
-                {/* Left Card: The Common Fund + Constellation Sky */}
-                <article className="cu-way net">
-                  <div className="cu-net-sky" aria-hidden="true">
-                    <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
+              {/* Central Glowing Lantern + Branching Mycelium Threads */}
+              <div className="cu-hub" aria-hidden="true">
+                <div className="cu-hub-lantern">
+                  <img
+                    src="/brand/common-unity-mark.svg"
+                    alt=""
+                    width={42}
+                    height={42}
+                  />
+                </div>
+                <svg
+                  className="cu-hub-threads"
+                  viewBox="0 0 800 58"
+                  preserveAspectRatio="none"
+                >
+                  <defs>
+                    <linearGradient id="cu-branch-sky" x1="50%" y1="0%" x2="18%" y2="100%">
+                      <stop offset="0%" stopColor="#ffc65c" stopOpacity="0.9" />
+                      <stop offset="100%" stopColor="#7cc8ee" stopOpacity="0.95" />
+                    </linearGradient>
+                    <linearGradient id="cu-branch-gold" x1="50%" y1="0%" x2="82%" y2="100%">
+                      <stop offset="0%" stopColor="#ffc65c" stopOpacity="0.95" />
+                      <stop offset="100%" stopColor="#ff9e4a" stopOpacity="0.9" />
+                    </linearGradient>
+                  </defs>
+                  <path
+                    d="M400 2 C400 32, 200 18, 200 52"
+                    fill="none"
+                    stroke="url(#cu-branch-sky)"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                  />
+                  <path
+                    d="M400 2 C400 32, 600 18, 600 52"
+                    fill="none"
+                    stroke="url(#cu-branch-gold)"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                  />
+                  <circle cx="200" cy="53" r="4.5" fill="#7cc8ee" />
+                  <circle cx="600" cy="53" r="4.5" fill="#ffc65c" />
+                </svg>
+              </div>
+
+              {/* Unified Panoramic Twilight Window + Two Frosted Wings */}
+              <div className="cu-panoramic">
+                <div className="cu-pano-scene" aria-hidden="true">
+                  <div className="cu-pano-sky">
+                    <svg viewBox="0 0 560 220" preserveAspectRatio="xMidYMid slice">
                       <g
-                        stroke="#ffc65c"
-                        strokeOpacity="0.24"
-                        strokeWidth="1.2"
+                        stroke="#7cc8ee"
+                        strokeOpacity="0.28"
+                        strokeWidth="1.1"
                         fill="none"
-                        strokeDasharray="2 6"
+                        strokeDasharray="2 5"
                         strokeLinecap="round"
                       >
-                        <path d="M40 70L120 120L200 150L290 100L360 60" />
-                        <path d="M120 120L90 230L200 150L310 240" />
-                        <path d="M290 100L310 240" />
-                        <path d="M200 150L210 40" />
+                        <path d="M48 64 L138 110 L236 74 L334 128 L428 62" />
+                        <path d="M138 110 L108 176 L236 74 L286 172 L334 128" />
+                        <path d="M236 74 L246 28" />
                       </g>
                       <g className="cu-twinkle" fill="#ffc65c">
-                        <circle cx="40" cy="70" r="3.5" />
-                        <circle cx="120" cy="120" r="4.5" />
-                        <circle cx="290" cy="100" r="4" />
-                        <circle cx="360" cy="60" r="3" />
-                        <circle cx="90" cy="230" r="3.5" />
-                        <circle cx="310" cy="240" r="4" />
-                        <circle cx="210" cy="40" r="3" />
+                        <circle cx="48" cy="64" r="3" />
+                        <circle cx="138" cy="110" r="4.5" />
+                        <circle cx="236" cy="74" r="3.8" fill="#7cc8ee" />
+                        <circle cx="334" cy="128" r="4" />
+                        <circle cx="428" cy="62" r="3" />
+                        <circle cx="108" cy="176" r="3.2" fill="#7cc8ee" />
+                        <circle cx="286" cy="172" r="3.5" />
+                        <circle cx="246" cy="28" r="2.8" />
                       </g>
                     </svg>
                     <img
-                      className="cu-net-mark"
+                      className="cu-pano-net-mark"
                       src="/brand/common-network-mark.svg"
                       alt=""
                     />
                   </div>
 
-                  <div className="cu-way-body">
-                    <p className="cu-way-tag sky">The Living Basket</p>
-                    <h3>{data.commonFund.heading}</h3>
-                    <p>{data.commonFund.body}</p>
-                    <ul className="cu-fund-pillars">
-                      {data.commonFund.pillars.map((pillar) => (
-                        <li key={pillar}>{pillar}</li>
-                      ))}
-                    </ul>
+                  <div
+                    className="cu-pano-house"
+                    style={
+                      {
+                        '--img': "url('/tour/garden-night.jpg')",
+                        '--pos': '55% 68%',
+                      } as CSSProperties
+                    }
+                  />
+                  <div className="cu-pano-blend" />
+                </div>
+
+                <div className="cu-pano-wings">
+                  {/* Left Wing: The Common Network */}
+                  <article className="cu-wing net">
+                    <p className="cu-way-tag sky">
+                      {networkWing?.tag || 'Neighbor-Stewarded Cooperative'}
+                    </p>
+                    <h3>{networkWing?.title || 'The Common Network'}</h3>
+                    <p>
+                      {networkWing?.body ||
+                        'The living web of independent Lighthouses and gatherings happening right now—guided by one-neighbor, one-voice stewardship and transparent shared care.'}
+                    </p>
+                    {networkWing?.pills && networkWing.pills.length > 0 && (
+                      <ul className="cu-wing-pills sky">
+                        {networkWing.pills.map((pill) => (
+                          <li key={pill}>{pill}</li>
+                        ))}
+                      </ul>
+                    )}
                     <div className="cu-way-actions">
                       <a
                         className="cu-btn sky small"
@@ -290,7 +381,9 @@ export function HomePage() {
                         target="_blank"
                         rel="noopener noreferrer"
                       >
-                        <span>{data.hero.primaryCtaLabel}</span>
+                        <span>
+                          {networkWing?.ctaLabel || data.hero.primaryCtaLabel}
+                        </span>
                         <svg
                           viewBox="0 0 24 24"
                           fill="none"
@@ -305,44 +398,66 @@ export function HomePage() {
                         </svg>
                       </a>
                     </div>
-                  </div>
-                </article>
+                  </article>
 
-                {/* Right Card: A Shared Neighborhood Sanctuary + garden-night.jpg */}
-                <article className="cu-way house">
-                  <div
-                    className="cu-photo"
-                    style={
-                      {
-                        '--img': "url('/tour/garden-night.jpg')",
-                        '--pos': '55% 75%',
-                      } as CSSProperties
-                    }
-                    aria-hidden="true"
-                  />
-                  <div className="cu-way-body">
+                  {/* Right Wing: The Common Fund */}
+                  <article className="cu-wing fund">
                     <p className="cu-way-tag lantern">
-                      {data.commonFund.sanctuaryTag || 'Light Houses & Commons'}
+                      {fundWing?.tag || 'Living Commons & Open Doors'}
                     </p>
-                    <h3>
-                      {data.commonFund.sanctuaryHeading ||
-                        'A Shared Neighborhood Sanctuary'}
-                    </h3>
+                    <h3>{fundWing?.title || 'The Common Fund'}</h3>
                     <p>
-                      {data.commonFund.sanctuaryBody ||
-                        'A Light House is a home in town held in enduring stewardship for the whole neighborhood: a café, a creative studio, a garden, a shared kitchen, and a fire where every room invites you in.'}
+                      {fundWing?.body ||
+                        'The shared charitable basket keeping doors open—funding free seats, community gardens, shared tools, and homes & open land held in enduring stewardship as Living Commons.'}
                     </p>
+                    {fundWing?.pills && fundWing.pills.length > 0 && (
+                      <ul className="cu-wing-pills lantern">
+                        {fundWing.pills.map((pill) => (
+                          <li key={pill}>{pill}</li>
+                        ))}
+                      </ul>
+                    )}
                     <div className="cu-way-actions">
                       <Link
                         className="cu-btn primary small"
                         to={data.commonFund.tourLinkPath}
                       >
-                        <span>{data.commonFund.tourLinkLabel}</span>
+                        <span>
+                          {fundWing?.ctaLabel || data.commonFund.tourLinkLabel}
+                        </span>
                       </Link>
                     </div>
-                  </div>
-                </article>
+                  </article>
+                </div>
               </div>
+
+              {/* Quiet Enduring Stewardship Brief Trigger */}
+              {structureModal && (
+                <button
+                  type="button"
+                  className="cu-structure-btn"
+                  aria-haspopup="dialog"
+                  onClick={() => setStructureOpen(true)}
+                >
+                  <span className="cu-legacy-glow" aria-hidden="true" />
+                  <span>
+                    {data.commonFund.structurePrompt ||
+                      "How we're structured — our enduring stewardship model"}
+                  </span>
+                  <svg
+                    className="cu-legacy-chev"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2.2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M9 6l6 6-6 6" />
+                  </svg>
+                </button>
+              )}
             </div>
           </section>
         </MyceliumField>
@@ -464,6 +579,48 @@ export function HomePage() {
         networkUrl={data.hero.primaryCtaUrl}
         onClose={() => setSelectedLogos(null)}
       />
+
+      {/* Enduring Stewardship Structure Modal */}
+      {structureOpen && structureModal && (
+        <div className="cu-lcard">
+          <div
+            className="cu-lcard-back"
+            onClick={() => setStructureOpen(false)}
+          />
+          <div
+            className="cu-lcard-panel cu-lmodal-panel"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="cu-structure-heading"
+          >
+            <button
+              type="button"
+              className="cu-lcard-x"
+              onClick={() => setStructureOpen(false)}
+              aria-label="Close"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.4"
+                strokeLinecap="round"
+                aria-hidden="true"
+              >
+                <path d="M6 6l12 12M18 6L6 18" />
+              </svg>
+            </button>
+
+            <span className="cu-legacy-glow" aria-hidden="true" />
+            <div className="cu-lmodal-prose">
+              <h3 id="cu-structure-heading">{structureModal.heading}</h3>
+              {structureModal.paragraphs.map((paragraph, idx) => (
+                <p key={idx}>{paragraph}</p>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Leave a Light On Modal */}
       {legacyOpen && (

@@ -483,75 +483,106 @@
     }
   ],
   "livingMoments": {
-    "heading": "What You Feel When You Walk In",
-    "subtitle": "The Six Living Moments",
+    "heading": "Six values, one feeling: you belong.",
+    "subtitle": "What We Value",
+    "intro": "Everything we do, and every place we welcome in, grows from one quiet remembrance: you already belong here—always.",
     "moments": [
       {
         "id": "family",
         "title": "Family",
-        "description": "Kids laughing beside grandparents, names remembered at the door, and a warm seat waiting for you.",
+        "description": "Walk in a stranger, leave like family.",
         "img": "/tour/club-day.jpg",
         "pos": "45% 88%"
       },
       {
         "id": "neighbors",
         "title": "Neighbors",
-        "description": "Kinship with everyone who shares this place—people, trees, pollinators, rivers, and paws alike.",
+        "description": "Every living thing shares this block—our neighbors have roots, wings, petals, and paws too.",
         "img": "/tour/garden-day.jpg",
         "pos": "50% 88%"
       },
       {
         "id": "rooted",
         "title": "Rooted",
-        "description": "Grown in local soil, shaped by local hands, and poured right back into the town we love.",
+        "description": "Honoring where our food, craft, and stories come from—what we spend here grows here.",
         "img": "/tour/corridor.jpg",
         "pos": "50% 88%"
       },
       {
         "id": "heart",
         "title": "Heart",
-        "description": "Tended by real people who show up out of genuine care and love for the folks they serve.",
+        "description": "Places tended by people who love what they do and care deeply for everyone around them.",
         "img": "/tour/grounds.jpg",
         "pos": "42% 88%"
       },
       {
         "id": "fun",
         "title": "Fun",
-        "description": "Pure inner-child play, live music, paint on your hands, and staying an hour longer than you planned.",
+        "description": "Learning, making, and discovering the (k)new through play—no pressure, just joy.",
         "img": "/tour/club-night.jpg",
         "pos": "50% 88%"
       },
       {
         "id": "flourish",
         "title": "Flourish",
-        "description": "Artists, farmers, makers, and dreamers thriving together, richly sustained by the community they nourish.",
+        "description": "Keeping abundance circling locally so farmers, artists, makers, and stewards thrive together.",
         "img": "/tour/creations.jpg",
         "pos": "50% 88%"
       }
     ],
-    "closingPrefix": "Six expressions, one living heart:",
-    "closingHighlight": "you already belong here."
+    "closingPrefix": "",
+    "closingHighlight": ""
   },
   "commonFund": {
-    "heading": "The Common Fund",
-    "lead": "A living basket held in common—tended together so abundance circulates right where we live.",
-    "body": "The Common Fund gathers financial care, open seats at community tables and workshops, shared tools, gardens, skills, open land, and homes gifted into enduring neighborhood sanctuaries. Every contribution keeps the porch light glowing for generations to come.",
+    "eyebrow": "Held in Common",
+    "heading": "Two hearts, held in common.",
+    "lead": "Tended together by neighbors through enduring stewardship—so every gathering, tool, garden, and home stays alive for everyone.",
+    "body": "The Common Fund gathers financial care, open seats at community tables and workshops, shared tools, gardens, skills, open land, and homes gifted into enduring Living Commons. Every contribution keeps the porch light glowing for generations to come.",
     "pillars": [
       "Financial care & open seats at every gathering",
       "Shared tools, gardens, kitchens, and living skills",
       "Open land and homes tended in enduring stewardship"
     ],
-    "sanctuaryTag": "Light Houses & Commons",
-    "sanctuaryHeading": "A Shared Neighborhood Sanctuary",
-    "sanctuaryBody": "A Light House is a home in town held in enduring stewardship for the whole neighborhood: a café, a creative studio, a garden, a shared kitchen, and a fire where every room invites you in. Commons are the connective tissue between them on open land—regenerative gardens, camping, hands-on classes, and summer camps.",
-    "tourLinkLabel": "Walk through what a shared neighborhood sanctuary looks like →",
+    "networkWing": {
+      "tag": "Neighbor-Stewarded Cooperative",
+      "title": "The Common Network",
+      "body": "The living web of independent Lighthouses and gatherings happening right now—guided by one-neighbor, one-voice stewardship and transparent shared care.",
+      "pills": [
+        "1 Neighbor, 1 Voice",
+        "Shared Care",
+        "Local Lighthouses"
+      ],
+      "ctaLabel": "Explore the Common Network"
+    },
+    "fundWing": {
+      "tag": "Living Commons & Open Doors",
+      "title": "The Common Fund",
+      "body": "The shared charitable basket keeping doors open—funding free seats, community gardens, shared tools, and homes & open land held in enduring stewardship as Living Commons.",
+      "pills": [
+        "Open Seats",
+        "Gardens & Tools",
+        "Living Commons"
+      ],
+      "ctaLabel": "Take the Virtual Tour"
+    },
+    "structurePrompt": "How we're structured — our enduring stewardship model",
+    "structureModal": {
+      "heading": "Enduring Stewardship — Held in Common",
+      "paragraphs": [
+        "Common Unity is built as two complementary hearts working side by side so that neighborhood life stays rooted in shared care and belonging.",
+        "The Common Network operates as a multi-stakeholder cooperative anchored in one-neighbor, one-voice stewardship. Active Lightkeepers, Lighthouse hosts, and local creators co-steward the living web together, with transparent gathering splits and an indivisible commons reserve.",
+        "The Common Fund works alongside it as a dedicated 501(c)(3) charitable basket—launching with an aligned fiscal sponsor and growing into its own enduring commons entity. Every gift opens free seats at tables and workshops, nurtures gardens and shared tools, and holds gifted homes and open land in enduring stewardship as Living Commons.",
+        "As the web grows, stewardship expands progressively into an elected Council of neighbors—keeping every porch light glowing for generations to come."
+      ]
+    },
+    "tourLinkLabel": "Take the Virtual Tour",
     "tourLinkPath": "/tour",
     "legacyPrompt": "Have a home or land with a story? Leave a light on.",
     "legacyModal": {
       "heading": "Leave a Light On",
       "paragraphs": [
         "Every Light House begins as a beloved home or piece of land. Common Unity receives homes and open land through enduring stewardship from neighbors who love their town and want their place to keep welcoming people in.",
-        "That gift can unfold as part of a legacy, or begin while you are still living there—dreaming together what your neighborhood sanctuary becomes so the house is already full of warmth and life before its doors open wide.",
+        "That gift can unfold as part of a legacy, or begin while you are still living there—dreaming together what your Living Commons becomes so the house is already full of warmth and life before its doors open wide.",
         "This is how land returns to the commons: gently, one home at a time, tended together and held in common. If this stirs something in you, let's sit down and talk."
       ]
     }
