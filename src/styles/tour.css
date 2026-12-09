@@ -1,7 +1,7 @@
 /* ==========================================================================
    Common Unity — Lighthouse Virtual Tour Styles
    Official Night (#0f1326), Lantern Gold (#ffc65c), Ember (#ff8a4c),
-   Calm Resting Stage, Story Spotlight Zoom, Gentle Door Portal,
+   Calm Resting Stage, Story Spotlight Zoom, Seamless Door Portal,
    Warm Hearth Door Pill & Option D Arch Window Modal.
    ========================================================================== */
 
@@ -45,17 +45,12 @@
   animation: cuRoomArrive 720ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-/* Warm golden doorway portal veil & breathing emblem while stepping through */
+/* Pure, seamless warm golden light veil when stepping through a doorway (zero logo/text pop-up) */
 .cu-door-portal-veil {
   pointer-events: none;
   position: fixed;
   inset: 0;
   z-index: 40;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.9rem;
   opacity: 0;
   transition: opacity 520ms cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -64,32 +59,18 @@
   opacity: 1;
 }
 
-@keyframes cuPortalCrestPulse {
-  0%, 100% {
-    transform: scale(0.96);
-    box-shadow:
-      0 0 24px rgba(255, 198, 92, 0.45),
-      0 0 60px rgba(255, 138, 76, 0.22);
+/* Crisp opacity-only fade for top-left room header (prevents pill-to-card resize glitch) */
+@keyframes cuIntroFadeIn {
+  from {
+    opacity: 0;
   }
-  50% {
-    transform: scale(1.08);
-    box-shadow:
-      0 0 38px rgba(255, 224, 148, 0.8),
-      0 0 88px rgba(255, 138, 76, 0.42);
+  to {
+    opacity: 1;
   }
 }
 
-.cu-portal-crest {
-  width: 60px;
-  height: 60px;
-  border-radius: 9999px;
-  background: rgba(15, 19, 38, 0.9);
-  border: 1.5px solid rgba(255, 198, 92, 0.78);
-  padding: 10px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  animation: cuPortalCrestPulse 1.6s ease-in-out infinite;
+.cu-intro-fade {
+  animation: cuIntroFadeIn 220ms ease-out both;
 }
 
 /* ==========================================================================
@@ -403,7 +384,7 @@
 @media (prefers-reduced-motion: reduce) {
   .cu-stage-camera,
   .cu-stage-camera--portal-arrive,
-  .cu-portal-crest,
+  .cu-intro-fade,
   .cu-flame-halo,
   .cu-flame-core,
   .cu-flame-active-ring,

@@ -1,18 +1,29 @@
 /**
  * Zero-asset procedural Web Audio ambient soundscape for the Lighthouse Tour.
  * Muted by default; AudioContext is only initialized on explicit user toggle.
- * Adds ~0 KB of media downloads and ~2 KB gzipped code.
+ * Every room maps to an authentic indoor or outdoor atmosphere.
  */
 
-export type SoundscapeKind = 'garden-day' | 'hearth' | 'studio' | 'night' | 'fire' | 'network';
+export type SoundscapeKind =
+  | 'outdoor-day'
+  | 'cafe-hearth'
+  | 'studio'
+  | 'indoor-day'
+  | 'club-night'
+  | 'greenhouse'
+  | 'outdoor-night'
+  | 'fire-circle'
+  | 'network';
 
 export function getRoomSoundscape(roomId: string, isNight: boolean): SoundscapeKind {
   if (roomId === 'network') return 'network';
-  if (roomId === 'fire') return 'fire';
-  if (roomId === 'grounds') return 'hearth';
+  if (roomId === 'fire') return 'fire-circle';
+  if (roomId === 'grounds') return 'cafe-hearth';
   if (roomId === 'creations') return 'studio';
-  if ((roomId === 'club' || roomId === 'garden') && isNight) return 'night';
-  return 'garden-day';
+  if (roomId === 'corridor') return 'greenhouse';
+  if (roomId === 'club') return isNight ? 'club-night' : 'indoor-day';
+  if (roomId === 'garden') return isNight ? 'outdoor-night' : 'outdoor-day';
+  return 'outdoor-day'; // yard (Front Yard)
 }
 
 export class TourAmbientAudio {
@@ -104,7 +115,12 @@ export class TourAmbientAudio {
     const timers: number[] = [];
 
     const noiseBuffer = this.createPinkNoiseBuffer(ctx, 3);
-    const makeNoiseLoop = (filterType: BiquadFilterType, freq: number, q: number, vol: number) => {
+    const makeNoiseLoop = (
+      filterType: BiquadFilterType,
+      freq: number,
+      q: number,
+      vol: number,
+    ) => {
       const src = ctx.createBufferSource();
       src.buffer = noiseBuffer;
       src.loop = true;
@@ -125,7 +141,7 @@ export class TourAmbientAudio {
       return { src, filter, gain };
     };
 
-    const scheduleCrackle = (rateMs: number) => {
+    const scheduleCrackle = (rateMs: number, volume = 0.055) => {
       const pop = () => {
         if (!this.enabled || this.currentKind !== kind) return;
         const now = ctx.currentTime;
@@ -135,7 +151,7 @@ export class TourAmbientAudio {
         osc.frequency.setValueAtTime(1400 + Math.random() * 2400, now);
         osc.frequency.exponentialRampToValueAtTime(220, now + 0.025);
         g.gain.setValueAtTime(0.0001, now);
-        g.gain.linearRampToValueAtTime(0.05 + Math.random() * 0.06, now + 0.004);
+        g.gain.linearRampToValueAtTime(volume * (0.6 + Math.random() * 0.8), now + 0.004);
         g.gain.exponentialRampToValueAtTime(0.0001, now + 0.032);
         osc.connect(g);
         g.connect(sceneGain);
@@ -195,23 +211,97 @@ export class TourAmbientAudio {
       timers.push(window.setTimeout(pulse, 600 + Math.random() * 1000));
     };
 
-    if (kind === 'garden-day') {
-      makeNoiseLoop('bandpass', 420, 0.7, 0.34);
+    const scheduleWaterDrop = () => {
+      const drop = () => {
+        if (!this.enabled || this.currentKind !== kind) return;
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        const startFreq = 720 + Math.random() * 320;
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(startFreq, now);
+        osc.frequency.exponentialRampToValueAtTime(startFreq * 1.65, now + 0.08);
+        g.gain.setValueAtTime(0.0001, now);
+        g.gain.linearRampToValueAtTime(0.016, now + 0.012);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + 0.14);
+        osc.connect(g);
+        g.connect(sceneGain);
+        osc.start(now);
+        osc.stop(now + 0.16);
+
+        timers.push(window.setTimeout(drop, 2600 + Math.random() * 4400));
+      };
+      timers.push(window.setTimeout(drop, 900 + Math.random() * 1800));
+    };
+
+    const scheduleWarmPluck = (notes: number[], rateMs: number, volume = 0.026) => {
+      const pluck = () => {
+        if (!this.enabled || this.currentKind !== kind) return;
+        const now = ctx.currentTime;
+        const freq = notes[Math.floor(Math.random() * notes.length)];
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.value = freq;
+        g.gain.setValueAtTime(0.0001, now);
+        g.gain.linearRampToValueAtTime(volume, now + 0.035);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + 1.6);
+        osc.connect(g);
+        g.connect(sceneGain);
+        osc.start(now);
+        osc.stop(now + 1.7);
+
+        timers.push(window.setTimeout(pluck, rateMs * (0.7 + Math.random() * 0.9)));
+      };
+      timers.push(window.setTimeout(pluck, 500 + Math.random() * 900));
+    };
+
+    if (kind === 'outdoor-day') {
+      // Front Yard & Back Garden (Day): soft outdoor breeze + sparse birdsong
+      makeNoiseLoop('bandpass', 420, 0.7, 0.32);
       scheduleBird();
-    } else if (kind === 'hearth') {
-      makeNoiseLoop('lowpass', 240, 0.8, 0.52);
-      scheduleCrackle(520);
+    } else if (kind === 'cafe-hearth') {
+      // Common Grounds (Indoors): cozy crackling hearth + warm low indoor room tone
+      makeNoiseLoop('lowpass', 210, 0.8, 0.46);
+      scheduleCrackle(480, 0.055);
     } else if (kind === 'studio') {
-      makeNoiseLoop('bandpass', 320, 0.6, 0.22);
-    } else if (kind === 'night') {
-      makeNoiseLoop('lowpass', 280, 0.7, 0.28);
+      // Common Creations (Indoors): quiet, warm sunlit atelier acoustics
+      makeNoiseLoop('lowpass', 180, 0.6, 0.16);
+      scheduleWarmPluck([293.66, 329.63, 440.0, 523.25], 4200, 0.014);
+    } else if (kind === 'indoor-day') {
+      // Commons Club (Day, Indoors): peaceful sunlit gathering hall, soft acoustic warmth
+      makeNoiseLoop('lowpass', 190, 0.6, 0.18);
+      scheduleWarmPluck([261.63, 329.63, 392.0, 493.88], 3600, 0.016);
+    } else if (kind === 'club-night') {
+      // Commons Club (Night, Indoors): intimate evening acoustic music warmth (zero crickets)
+      makeNoiseLoop('lowpass', 180, 0.7, 0.2);
+      [196.0, 293.66].forEach((freq, idx) => {
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.value = freq;
+        g.gain.value = idx === 0 ? 0.022 : 0.014;
+        osc.connect(g);
+        g.connect(sceneGain);
+        osc.start();
+        nodes.push(osc, g);
+      });
+      scheduleWarmPluck([293.66, 329.63, 392.0, 440.0, 587.33], 1900, 0.026);
+    } else if (kind === 'greenhouse') {
+      // The Living Corridor (Glass Greenhouse): hushed humid air + gentle water droplets
+      makeNoiseLoop('bandpass', 300, 0.9, 0.18);
+      scheduleWaterDrop();
+    } else if (kind === 'outdoor-night') {
+      // Back Garden (Night, Outdoors): calm night air + gentle evening crickets
+      makeNoiseLoop('lowpass', 260, 0.7, 0.24);
       scheduleCrickets();
-    } else if (kind === 'fire') {
-      makeNoiseLoop('lowpass', 210, 0.8, 0.58);
-      scheduleCrackle(360);
+    } else if (kind === 'fire-circle') {
+      // The Fire Circle (Outdoors at Dusk): crackling campfire + soft dusk crickets
+      makeNoiseLoop('lowpass', 210, 0.8, 0.54);
+      scheduleCrackle(360, 0.06);
       scheduleCrickets();
     } else if (kind === 'network') {
-      // Soft meditative mycelial fifth drone (D3 + A3)
+      // The Mycelial Network: soft meditative fifth drone (D3 + A3)
       [146.83, 220.0].forEach((freq, idx) => {
         const osc = ctx.createOscillator();
         const g = ctx.createGain();

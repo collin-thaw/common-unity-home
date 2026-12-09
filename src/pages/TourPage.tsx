@@ -300,6 +300,11 @@ export function TourPage() {
     );
   }, [room, isNight, isNetworkRoom]);
 
+  const nightSpots = useMemo(() => {
+    if (isNetworkRoom || !hasNightMode) return [];
+    return room.spots.filter((s) => !s.time || s.time === 'both' || s.time === 'night');
+  }, [room, hasNightMode, isNetworkRoom]);
+
   const visibleDoors = useMemo(() => {
     return (room.doors || []).filter(
       (d) => !d.time || d.time === 'both' || d.time === (isNight ? 'night' : 'day'),
@@ -479,6 +484,19 @@ export function TourPage() {
       return next;
     });
   }, []);
+
+  // Smoothly transition a Day/Night room into Night and open its first Night story
+  const transitionToNightStories = useCallback(() => {
+    if (!hasNightMode || isNight) return;
+    setActiveSpotId(null);
+    setIsNight(true);
+    const firstNightSpot = nightSpots[0];
+    if (firstNightSpot) {
+      window.setTimeout(() => {
+        openSpot(firstNightSpot);
+      }, 520);
+    }
+  }, [hasNightMode, isNight, nightSpots, openSpot]);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -719,30 +737,14 @@ export function TourPage() {
         </div>
       </div>
 
-      {/* Warm Golden Doorway Portal Veil (blooms gently while stepping into next room) */}
+      {/* Seamless Warm Golden Doorway Light Veil (zero logo or text interruption) */}
       <div
         aria-hidden={!portal.showVeil}
         className={`cu-door-portal-veil ${portal.showVeil ? 'cu-door-portal-veil--active' : ''}`}
         style={{
-          background: `radial-gradient(circle at ${portal.x}% ${portal.y}%, rgba(255, 224, 148, 0.44) 0%, rgba(15, 19, 38, 0.88) 58%, rgba(9, 12, 26, 0.96) 100%)`,
+          background: `radial-gradient(circle at ${portal.x}% ${portal.y}%, rgba(255, 228, 160, 0.42) 0%, rgba(15, 19, 38, 0.84) 58%, rgba(9, 12, 26, 0.94) 100%)`,
         }}
-      >
-        <div className="cu-portal-crest">
-          <img
-            src="/brand/common-unity-mark.svg"
-            alt=""
-            className="h-full w-full object-contain"
-          />
-        </div>
-        {portal.label && (
-          <p
-            className="text-lg text-[#fbf3e4] drop-shadow-lg"
-            style={{ fontFamily: 'var(--cu-font-display)' }}
-          >
-            {portal.label}
-          </p>
-        )}
-      </div>
+      />
 
       {/* Top Overlay Header — Auto-collapsing Room Info + Day/Night + Ambient Sound + Come In */}
       <header className="pointer-events-none absolute inset-x-0 top-0 z-20 flex items-start justify-between gap-3 p-4 sm:p-5">
@@ -757,7 +759,10 @@ export function TourPage() {
           }}
         >
           {introOpen ? (
-            <div className="cu-glass-panel max-w-md rounded-2xl px-4 py-3 transition-all duration-300">
+            <div
+              key={`intro-open-${room.id}`}
+              className="cu-glass-panel cu-intro-fade max-w-md rounded-2xl px-4 py-3"
+            >
               <div className="flex items-center justify-between gap-3">
                 <div className="flex flex-wrap items-center gap-2 text-[11px] font-semibold text-[#ffc65c]">
                   <Link
@@ -791,7 +796,10 @@ export function TourPage() {
               </p>
             </div>
           ) : (
-            <div className="cu-glass-panel inline-flex items-center gap-1 rounded-full p-1 pl-2.5 pr-1.5 transition-all duration-300">
+            <div
+              key={`intro-collapsed-${room.id}`}
+              className="cu-glass-panel cu-intro-fade inline-flex items-center gap-1 rounded-full p-1 pl-2.5 pr-1.5"
+            >
               <Link
                 to="/"
                 aria-label="Back to Common Unity home"
@@ -1011,6 +1019,16 @@ export function TourPage() {
                   <span>Next Story</span>
                   <ArrowRight className="h-3.5 w-3.5" />
                 </button>
+              ) : hasNightMode && !isNight && nightSpots.length > 0 ? (
+                <button
+                  type="button"
+                  onClick={transitionToNightStories}
+                  className="cu-btn-lantern inline-flex items-center gap-2 rounded-full px-5 py-2 text-xs font-bold"
+                >
+                  <Moon className="h-3.5 w-3.5" />
+                  <span>See It at Night</span>
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </button>
               ) : visibleDoors[0] ? (
                 <button
                   type="button"
@@ -1032,7 +1050,19 @@ export function TourPage() {
               )}
             </div>
 
-            {allExplored && nextSequentialSpot && visibleDoors[0] && (
+            {allExplored && nextSequentialSpot && (hasNightMode && !isNight && nightSpots.length > 0 ? (
+              <div className="mt-3 flex justify-center">
+                <button
+                  type="button"
+                  onClick={transitionToNightStories}
+                  className="inline-flex items-center gap-1 rounded-full border border-[#ffc65c]/40 bg-[#ffc65c]/14 px-3 py-1 text-[11px] font-semibold text-[#ffe094] transition hover:bg-[#ffc65c]/25"
+                >
+                  <Moon className="h-3 w-3" />
+                  <span>See It at Night</span>
+                  <ArrowRight className="h-3 w-3" />
+                </button>
+              </div>
+            ) : visibleDoors[0] ? (
               <div className="mt-3 flex justify-center">
                 <button
                   type="button"
@@ -1043,7 +1073,7 @@ export function TourPage() {
                   <ArrowRight className="h-3 w-3" />
                 </button>
               </div>
-            )}
+            ) : null)}
           </div>
         </aside>
       )}
