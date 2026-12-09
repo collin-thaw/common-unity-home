@@ -14,8 +14,8 @@
 	}
 	header @tourMedia Cache-Control "public, max-age=604800, stale-while-revalidate=86400"
 
-	# SPA fallback so /, /tour, and /studio/ resolve cleanly
-	try_files {path} {path}/ /index.html
+	# SPA fallback so /, /tour, and /studio/ resolve cleanly (without matching /tour/ asset dir)
+	try_files {path} /index.html
 	file_server
 }
 

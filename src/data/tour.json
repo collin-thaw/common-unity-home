@@ -18,9 +18,9 @@
     },
     "contact": {
       "button": "Come In",
-      "heading": "Come in.",
+      "heading": "Come In",
       "body": "If any of this stirs something in you, I'd love to hear from you. Questions, ideas, offers of help, or just a hello.",
-      "name": "Collin Thaw",
+      "name": "",
       "phone": "203-536-7075",
       "email": "collinthaw@gmail.com"
     },
@@ -646,7 +646,7 @@
           "x": 88,
           "y": 84,
           "title": "The living farm",
-          "body": "Commons hold animal sanctuaries, heritage orchards, and outdoor classrooms where hands-on learning blooms under open skies.",
+          "body": "Commons hold gentle animal havens, heritage orchards, and outdoor classrooms where hands-on learning blooms under open skies.",
           "tag": "Commons",
           "time": "both",
           "kind": "harbor"

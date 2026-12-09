@@ -1,0 +1,42 @@
+/* ==========================================================================
+   Common Unity — Canonical Brand Design Tokens
+   Shared across Common Unity Home, Lighthouse Tour, and The Common Network
+   ========================================================================== */
+
+:root {
+  /* Core Palette — Twilight Commons & Lantern Warmth */
+  --cu-bg: #0a0c18;
+  --cu-bg-deep: #070912;
+  --cu-surface: #111528;
+  --cu-surface-elevated: #171d36;
+  --cu-surface-glass: rgba(12, 16, 32, 0.84);
+  --cu-surface-glass-strong: rgba(12, 16, 32, 0.92);
+
+  /* Ink & Cream */
+  --cu-cream: #fbf3e4;
+  --cu-cream-soft: #dfd5c3;
+  --cu-cream-muted: #a69f93;
+
+  /* Signature Accents */
+  --cu-lantern: #ffc65c;
+  --cu-lantern-bright: #ffe094;
+  --cu-ember: #f28c45;
+  --cu-sky: #7cc8ee;
+  --cu-sky-bright: #a3dcf7;
+  --cu-sprout: #8fd19e;
+
+  /* Borders & Glows */
+  --cu-border-subtle: rgba(251, 243, 228, 0.14);
+  --cu-border-lantern: rgba(255, 198, 92, 0.34);
+  --cu-border-sky: rgba(124, 200, 238, 0.36);
+  --cu-glow-lantern: 0 0 28px rgba(255, 198, 92, 0.38);
+  --cu-glow-ember: 0 0 18px rgba(242, 140, 69, 0.45);
+  --cu-shadow-card: 0 24px 64px rgba(4, 6, 16, 0.62), 0 0 0 1px rgba(255, 198, 92, 0.16);
+
+  /* Typography */
+  --cu-font-display: 'Young Serif', Georgia, serif;
+  --cu-font-sans: 'Figtree', system-ui, -apple-system, sans-serif;
+
+  /* Motion */
+  --cu-ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+}
