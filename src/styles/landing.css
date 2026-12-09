@@ -709,9 +709,10 @@
 
 .cu-values .cu-lede {
   margin-top: clamp(8px, 1.2vh, 14px);
-  font-size: clamp(14.5px, min(1.35vw, 2vh), 18px);
+  font-size: clamp(16px, min(1.6vw, 2.3vh), 20px);
   line-height: 1.48;
-  max-width: 60ch;
+  max-width: 62ch;
+  color: rgba(251, 243, 228, 0.86);
 }
 
 .cu-value-grid {
@@ -754,10 +755,10 @@
   z-index: 0;
   background: linear-gradient(
     to top,
-    rgba(10, 12, 24, 0.96) 0%,
-    rgba(10, 12, 24, 0.78) 46%,
-    rgba(10, 12, 24, 0.22) 76%,
-    rgba(10, 12, 24, 0.28) 100%
+    rgba(10, 12, 24, 0.94) 0%,
+    rgba(10, 12, 24, 0.78) 28%,
+    rgba(10, 12, 24, 0.34) 48%,
+    rgba(10, 12, 24, 0) 68%
   );
 }
 
@@ -768,6 +769,7 @@
   right: 0;
   bottom: 0;
   padding: clamp(12px, 1.8vh, 22px) clamp(14px, 1.8vw, 22px);
+  text-shadow: 0 1px 10px rgba(10, 12, 24, 0.65);
 }
 
 .cu-value-num {
@@ -779,17 +781,17 @@
 }
 
 .cu-value h3 {
-  font-size: clamp(20px, min(2.4vw, 3.3vh), 34px);
+  font-size: clamp(22px, min(2.5vw, 3.4vh), 35px);
   line-height: 1.06;
   margin-top: clamp(2px, 0.5vh, 6px);
   color: var(--cu-cream);
 }
 
 .cu-value p {
-  color: var(--cu-cream-dim);
-  margin-top: clamp(4px, 0.7vh, 8px);
-  font-size: clamp(12.5px, min(1.15vw, 1.75vh), 15px);
-  line-height: 1.38;
+  color: rgba(251, 243, 228, 0.92);
+  margin-top: clamp(5px, 0.75vh, 8px);
+  font-size: clamp(14px, min(1.3vw, 1.95vh), 16.5px);
+  line-height: 1.4;
 }
 
 /* ---------- Section 4: Two Hearts, Held in Common (Mockup 2 x 3 Mashup — 1-Screen Responsive) */
