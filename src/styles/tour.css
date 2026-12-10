@@ -2,7 +2,8 @@
    Common Unity — Lighthouse Virtual Tour Styles
    Official Night (#0f1326), Lantern Gold (#ffc65c), Ember (#ff8a4c),
    Calm Resting Stage, Story Spotlight Zoom, Seamless Door Portal,
-   Warm Hearth Door Pill & Option D Arch Window Modal.
+   Warm Hearth Door Pill, Option H Frosted Stained Arch Room Intro,
+   & Option D Arch Window Story Modal.
    ========================================================================== */
 
 .cu-tour-root {
@@ -45,7 +46,7 @@
   animation: cuRoomArrive 720ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-/* Pure, seamless warm golden light veil when stepping through a doorway (zero logo/text pop-up) */
+/* Pure, seamless warm golden light veil when stepping through a doorway */
 .cu-door-portal-veil {
   pointer-events: none;
   position: fixed;
@@ -59,18 +60,126 @@
   opacity: 1;
 }
 
-/* Crisp opacity-only fade for top-left room header (prevents pill-to-card resize glitch) */
+/* Crisp opacity-only fade for top-left collapsed room pill */
 @keyframes cuIntroFadeIn {
   from {
     opacity: 0;
+    transform: translateY(-4px);
   }
   to {
     opacity: 1;
+    transform: translateY(0);
   }
 }
 
 .cu-intro-fade {
-  animation: cuIntroFadeIn 220ms ease-out both;
+  animation: cuIntroFadeIn 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* ==========================================================================
+   Option H — Frosted Stained-Glass Arch Room Intro Modal
+   ========================================================================== */
+
+@keyframes cuRoomIntroArrive {
+  0% {
+    opacity: 0;
+    transform: translateY(14px) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes cuIntroTimerShrink {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
+}
+
+.cu-room-intro-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  transition:
+    opacity 360ms ease,
+    transform 400ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cu-room-intro-backdrop--tucked {
+  opacity: 0;
+  transform: translate(-24%, -28%) scale(0.62);
+  pointer-events: none;
+}
+
+.cu-frosted-arch {
+  position: relative;
+  width: min(92vw, 464px);
+  padding: 3.75rem 3rem 2.15rem;
+  text-align: center;
+  border-radius: 235px 235px 36px 36px;
+  background: radial-gradient(
+    ellipse 88% 54% at 50% 10%,
+    rgba(255, 198, 92, 0.2) 0%,
+    rgba(15, 19, 38, 0.48) 58%,
+    rgba(12, 16, 32, 0.64) 100%
+  );
+  border: 1px solid rgba(255, 224, 148, 0.5);
+  backdrop-filter: blur(14px) saturate(1.14);
+  -webkit-backdrop-filter: blur(14px) saturate(1.14);
+  box-shadow:
+    0 26px 64px rgba(4, 6, 16, 0.48),
+    inset 0 1px 0 rgba(255, 248, 224, 0.36);
+  animation: cuRoomIntroArrive 440ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (max-width: 639px) {
+  .cu-frosted-arch {
+    padding: 3.1rem 1.75rem 1.8rem;
+    border-radius: 44px 44px 28px 28px;
+  }
+}
+
+.cu-frosted-arch-crest {
+  position: absolute;
+  top: -24px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 48px;
+  height: 48px;
+  border-radius: 9999px;
+  background: rgba(15, 19, 38, 0.84);
+  border: 1.5px solid rgba(255, 224, 148, 0.82);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 0 26px rgba(255, 198, 92, 0.58);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+}
+
+.cu-intro-timer-track {
+  height: 2px;
+  width: 96px;
+  margin: 1rem auto 0;
+  border-radius: 9999px;
+  background: rgba(251, 243, 228, 0.18);
+  overflow: hidden;
+}
+
+.cu-intro-timer-fill {
+  height: 100%;
+  width: 100%;
+  transform-origin: left center;
+  background: linear-gradient(90deg, #ffc65c, #ff8a4c);
+  animation: cuIntroTimerShrink 10s linear forwards;
 }
 
 /* ==========================================================================
@@ -385,6 +494,8 @@
   .cu-stage-camera,
   .cu-stage-camera--portal-arrive,
   .cu-intro-fade,
+  .cu-frosted-arch,
+  .cu-intro-timer-fill,
   .cu-flame-halo,
   .cu-flame-core,
   .cu-flame-active-ring,

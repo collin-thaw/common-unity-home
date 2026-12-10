@@ -1,11 +1,10 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import {
   ArrowLeft,
   ArrowRight,
   Check,
   ChevronDown,
-  ChevronLeft,
   Coffee,
   Copy,
   Flame,
@@ -21,8 +20,6 @@ import {
   Sprout,
   Sun,
   Utensils,
-  Volume2,
-  VolumeX,
   X,
 } from 'lucide-react';
 import tourContent from '../data/tour.json';
@@ -32,7 +29,6 @@ import {
   getRoomAtmosphere,
   RoomAtmosphereCanvas,
 } from '../components/RoomAtmosphereCanvas';
-import { getRoomSoundscape, TourAmbientAudio } from '../utils/tourAudio';
 import '../styles/tour.css';
 
 const data = tourContent as TourData;
@@ -176,16 +172,17 @@ function getCameraTransform(
 }
 
 /**
- * Docks the Option D Arch Window modal on the opposite horizontal side of the
- * active story, vertically centered on desktop — and shifts cleanly below the
- * top-left room header if the user manually expands it while a left-side story
- * is open, guaranteeing zero overlap.
+ * Docks the Option D Arch Window story modal on the opposite horizontal side of
+ * the active story, vertically centered on desktop.
  */
-function getSmartCardStyle(spot: TourSpot, introOpen: boolean): React.CSSProperties {
+function getSmartCardStyle(spot: TourSpot): React.CSSProperties {
   const isLeftSpot = spot.x < 50;
   const dockLeft = !isLeftSpot;
 
   const style: React.CSSProperties = {
+    top: '50%',
+    bottom: 'auto',
+    transform: 'translateY(-50%)',
     transition:
       'top 320ms cubic-bezier(0.22, 1, 0.36, 1), left 320ms cubic-bezier(0.22, 1, 0.36, 1), right 320ms cubic-bezier(0.22, 1, 0.36, 1)',
   };
@@ -196,16 +193,6 @@ function getSmartCardStyle(spot: TourSpot, introOpen: boolean): React.CSSPropert
   } else {
     style.right = '1.75rem';
     style.left = 'auto';
-  }
-
-  if (dockLeft && introOpen) {
-    style.top = '13.25rem';
-    style.bottom = 'auto';
-    style.transform = 'none';
-  } else {
-    style.top = '50%';
-    style.bottom = 'auto';
-    style.transform = 'translateY(-50%)';
   }
 
   return style;
@@ -229,9 +216,9 @@ export function TourPage() {
   const [copiedValue, setCopiedValue] = useState<string | null>(null);
   const [transitioning, setTransitioning] = useState(false);
 
-  // Muted-by-default procedural ambient soundscape (0 KB audio assets)
-  const [soundOn, setSoundOn] = useState(false);
-  const audioRef = useRef<TourAmbientAudio | null>(null);
+  // Front-and-center Frosted Arch Room Intro (tucks to top-left pill on Explore or after 10s)
+  const [introOpen, setIntroOpen] = useState(true);
+  const [introInstance, setIntroInstance] = useState(0);
 
   // Gentle Door Portal Transition State
   const [portal, setPortal] = useState<PortalState>({
@@ -241,10 +228,6 @@ export function TourPage() {
     label: '',
     showVeil: false,
   });
-
-  // Top-left room intro auto-collapses after a few seconds into a manual toggle
-  const [introOpen, setIntroOpen] = useState(true);
-  const introHoverRef = useRef(false);
 
   const [isDesktop, setIsDesktop] = useState<boolean>(() =>
     typeof window !== 'undefined' ? window.innerWidth >= 640 : true,
@@ -256,13 +239,6 @@ export function TourPage() {
     return () => window.removeEventListener('resize', onResize);
   }, []);
 
-  useEffect(() => {
-    return () => {
-      audioRef.current?.dispose();
-      audioRef.current = null;
-    };
-  }, []);
-
   const room: TourRoom = rooms[roomIdx] || rooms[0];
   const isNetworkRoom = room.type === 'network';
   const hasNightMode = Boolean(room.imageNight);
@@ -271,27 +247,6 @@ export function TourPage() {
     () => (isNetworkRoom ? 'none' : getRoomAtmosphere(room.id, isNight)),
     [isNetworkRoom, room.id, isNight],
   );
-
-  const soundscapeKind = useMemo(
-    () => getRoomSoundscape(room.id, isNight),
-    [room.id, isNight],
-  );
-
-  // Keep ambient audio synced when user switches rooms or Day/Night while sound is on
-  useEffect(() => {
-    if (soundOn && audioRef.current) {
-      audioRef.current.setScene(soundscapeKind);
-    }
-  }, [soundOn, soundscapeKind]);
-
-  const toggleSound = () => {
-    if (!audioRef.current) {
-      audioRef.current = new TourAmbientAudio();
-    }
-    const next = !soundOn;
-    setSoundOn(next);
-    audioRef.current.setEnabled(next, soundscapeKind);
-  };
 
   const visibleSpots = useMemo(() => {
     if (isNetworkRoom) return room.spots;
@@ -340,18 +295,22 @@ export function TourPage() {
     });
   }, [room, roomIdx, rooms]);
 
-  // Auto-collapse top-left intro after 4.5s on room entry unless hovered
+  // Show front-and-center Frosted Arch Room Intro on every room entry
   useEffect(() => {
     setIntroOpen(true);
-    const timer = window.setTimeout(() => {
-      if (!introHoverRef.current) {
-        setIntroOpen(false);
-      }
-    }, 4500);
-    return () => window.clearTimeout(timer);
+    setIntroInstance((n) => n + 1);
   }, [room.id]);
 
-  // Always tuck the top-left intro pill away when a story opens so it never collides
+  // Auto-tuck the Frosted Arch into the top-left pill after 10 seconds
+  useEffect(() => {
+    if (!introOpen) return;
+    const timer = window.setTimeout(() => {
+      setIntroOpen(false);
+    }, 10000);
+    return () => window.clearTimeout(timer);
+  }, [introOpen, introInstance]);
+
+  // Always tuck the room intro away when a story opens
   useEffect(() => {
     if (activeSpotId) {
       setIntroOpen(false);
@@ -411,6 +370,7 @@ export function TourPage() {
 
       if (door.to === '@night' && hasNightMode) {
         setActiveSpotId(null);
+        setIntroOpen(false);
         setIsNight(true);
         return;
       }
@@ -419,8 +379,9 @@ export function TourPage() {
       if (targetIdx < 0) return;
       const targetRoom = rooms[targetIdx];
 
-      // Immediately clear story, fade out pills/hotspots, and start calm zoom into the doorway
+      // Immediately clear story & intro, fade out pills/hotspots, and start calm zoom into doorway
       setActiveSpotId(null);
+      setIntroOpen(false);
       setPortal({
         phase: 'entering',
         x: door.x,
@@ -429,7 +390,7 @@ export function TourPage() {
         showVeil: false,
       });
 
-      // Softly bloom the golden doorway veil midway through the walk-in
+      // Softly bloom the golden doorway light veil midway through the walk-in
       const veilTimer = window.setTimeout(() => {
         setPortal((prev) => (prev.phase === 'entering' ? { ...prev, showVeil: true } : prev));
       }, 620);
@@ -489,6 +450,7 @@ export function TourPage() {
   const transitionToNightStories = useCallback(() => {
     if (!hasNightMode || isNight) return;
     setActiveSpotId(null);
+    setIntroOpen(false);
     setIsNight(true);
     const firstNightSpot = nightSpots[0];
     if (firstNightSpot) {
@@ -503,6 +465,7 @@ export function TourPage() {
       if (e.key === 'Escape') {
         if (modalMode !== 'closed') setModalMode('closed');
         else if (activeSpotId) setActiveSpotId(null);
+        else if (introOpen) setIntroOpen(false);
       } else if (modalMode === 'closed' && portal.phase === 'idle') {
         if (activeSpotId && visibleSpots.length > 0) {
           if (e.key === 'ArrowRight') {
@@ -528,6 +491,7 @@ export function TourPage() {
     activeSpotId,
     activeSpotIndex,
     goToRoom,
+    introOpen,
     modalMode,
     openSpot,
     portal.phase,
@@ -559,6 +523,7 @@ export function TourPage() {
   const ActiveTagIcon = activeSpot ? getTagIcon(activeSpot.tag) : Sparkles;
   const isEnteringPortal = portal.phase === 'entering';
   const isArrivingPortal = portal.phase === 'arriving';
+  const showCenteredIntro = introOpen && !activeSpot && !isEnteringPortal && modalMode === 'closed';
 
   const cameraTransform = getCameraTransform(
     portal,
@@ -746,56 +711,69 @@ export function TourPage() {
         }}
       />
 
-      {/* Top Overlay Header — Auto-collapsing Room Info + Day/Night + Ambient Sound + Come In */}
-      <header className="pointer-events-none absolute inset-x-0 top-0 z-20 flex items-start justify-between gap-3 p-4 sm:p-5">
-        {/* Top-Left Collapsible Room Card / Toggle Pill */}
+      {/* Option H — Front-and-Center Frosted Stained-Glass Arch Room Intro */}
+      <div
+        className={`cu-room-intro-backdrop ${
+          showCenteredIntro ? '' : 'cu-room-intro-backdrop--tucked'
+        }`}
+        aria-hidden={!showCenteredIntro}
+        onClick={() => setIntroOpen(false)}
+      >
         <div
-          className="pointer-events-auto"
-          onMouseEnter={() => {
-            introHoverRef.current = true;
-          }}
-          onMouseLeave={() => {
-            introHoverRef.current = false;
-          }}
+          key={`frosted-arch-${room.id}-${introInstance}`}
+          className="cu-frosted-arch"
+          role="dialog"
+          aria-labelledby="cu-room-intro-title"
+          onClick={(e) => e.stopPropagation()}
         >
-          {introOpen ? (
-            <div
-              key={`intro-open-${room.id}`}
-              className="cu-glass-panel cu-intro-fade max-w-md rounded-2xl px-4 py-3"
+          <div className="cu-frosted-arch-crest" aria-hidden="true">
+            <img
+              src="/brand/common-unity-mark.svg"
+              alt=""
+              className="h-full w-full object-contain"
+            />
+          </div>
+
+          <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#ffe094] drop-shadow">
+            {room.kicker} · Stop {roomIdx + 1} of {rooms.length}
+          </p>
+
+          <h1
+            id="cu-room-intro-title"
+            className="mt-3 px-2 text-3xl font-normal leading-tight text-[#fbf3e4] drop-shadow-md sm:text-4xl"
+            style={{ fontFamily: 'var(--cu-font-display)' }}
+          >
+            {room.name}
+          </h1>
+
+          <p className="mt-3.5 text-sm leading-relaxed text-[#f6efe2] drop-shadow sm:text-[15px]">
+            {room.intro}
+          </p>
+
+          <div className="mt-6 flex justify-center">
+            <button
+              type="button"
+              onClick={() => setIntroOpen(false)}
+              className="cu-door-hearth-pill !px-6 !py-2.5 !text-sm"
             >
-              <div className="flex items-center justify-between gap-3">
-                <div className="flex flex-wrap items-center gap-2 text-[11px] font-semibold text-[#ffc65c]">
-                  <Link
-                    to="/"
-                    className="inline-flex items-center gap-1.5 text-[#fbf3e4] transition hover:text-[#ffc65c]"
-                  >
-                    <Home className="h-3.5 w-3.5" />
-                    <span>Common Unity</span>
-                  </Link>
-                  <span className="text-[#fbf3e4]/35">·</span>
-                  <span className="uppercase tracking-[0.14em]">{room.kicker}</span>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => setIntroOpen(false)}
-                  aria-label="Collapse room description"
-                  title="Collapse"
-                  className="inline-flex h-6 w-6 items-center justify-center rounded-full border border-white/10 bg-white/5 text-[#dfd5c3] transition hover:border-[#ffc65c]/40 hover:text-[#ffc65c]"
-                >
-                  <ChevronLeft className="h-3.5 w-3.5" />
-                </button>
-              </div>
-              <h1
-                className="mt-1 text-xl font-normal text-[#fbf3e4] sm:text-2xl"
-                style={{ fontFamily: 'var(--cu-font-display)' }}
-              >
-                {room.name}
-              </h1>
-              <p className="mt-1 text-xs leading-relaxed text-[#dfd5c3]/90 sm:text-sm">
-                {room.intro}
-              </p>
+              <span>Explore</span>
+              <ArrowRight className="h-4 w-4" />
+            </button>
+          </div>
+
+          {showCenteredIntro && (
+            <div className="cu-intro-timer-track" aria-hidden="true">
+              <div className="cu-intro-timer-fill" />
             </div>
-          ) : (
+          )}
+        </div>
+      </div>
+
+      {/* Top Overlay Header — Collapsed Room Pill + Day/Night + Come In */}
+      <header className="pointer-events-none absolute inset-x-0 top-0 z-20 flex items-start justify-between gap-3 p-4 sm:p-5">
+        {/* Top-Left Compact Room Pill (appears once the Frosted Arch tucks away) */}
+        <div className="pointer-events-auto">
+          {!showCenteredIntro ? (
             <div
               key={`intro-collapsed-${room.id}`}
               className="cu-glass-panel cu-intro-fade inline-flex items-center gap-1 rounded-full p-1 pl-2.5 pr-1.5"
@@ -811,8 +789,12 @@ export function TourPage() {
               <span className="text-[#fbf3e4]/30">·</span>
               <button
                 type="button"
-                onClick={() => setIntroOpen(true)}
-                aria-label="Expand room info"
+                onClick={() => {
+                  setActiveSpotId(null);
+                  setIntroOpen(true);
+                  setIntroInstance((n) => n + 1);
+                }}
+                aria-label="Open room intro"
                 className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold text-[#fbf3e4] transition hover:bg-white/10 hover:text-[#ffc65c]"
               >
                 <span
@@ -824,6 +806,15 @@ export function TourPage() {
                 <ChevronDown className="h-3.5 w-3.5 text-[#ffc65c]" />
               </button>
             </div>
+          ) : (
+            <Link
+              to="/"
+              aria-label="Back to Common Unity home"
+              className="cu-glass-panel cu-intro-fade inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-semibold text-[#fbf3e4] transition hover:border-[#ffc65c]/45 hover:text-[#ffc65c]"
+            >
+              <Home className="h-3.5 w-3.5 text-[#ffc65c]" />
+              <span>Common Unity</span>
+            </Link>
           )}
         </div>
 
@@ -866,22 +857,6 @@ export function TourPage() {
             </div>
           )}
 
-          {/* Muted-by-default Ambient Sound Toggle */}
-          <button
-            type="button"
-            onClick={toggleSound}
-            aria-pressed={soundOn}
-            aria-label={soundOn ? 'Mute room ambience' : 'Enable room ambience'}
-            title={soundOn ? 'Mute room ambience' : 'Listen to room ambience'}
-            className={`cu-glass-panel inline-flex h-9 w-9 items-center justify-center rounded-full transition ${
-              soundOn
-                ? 'border-[#ffc65c]/70 text-[#ffc65c]'
-                : 'text-[#dfd5c3] hover:border-[#ffc65c]/45 hover:text-[#fbf3e4]'
-            }`}
-          >
-            {soundOn ? <Volume2 className="h-4 w-4" /> : <VolumeX className="h-4 w-4" />}
-          </button>
-
           <button
             type="button"
             onClick={() => setModalMode('contact')}
@@ -900,7 +875,7 @@ export function TourPage() {
           className="fixed z-30 w-[calc(100vw-2rem)] max-w-[360px] sm:w-[360px]"
           style={
             isDesktop
-              ? getSmartCardStyle(activeSpot, introOpen)
+              ? getSmartCardStyle(activeSpot)
               : { left: '1rem', right: '1rem', bottom: '6.25rem', margin: '0 auto' }
           }
           role="dialog"
@@ -1050,30 +1025,32 @@ export function TourPage() {
               )}
             </div>
 
-            {allExplored && nextSequentialSpot && (hasNightMode && !isNight && nightSpots.length > 0 ? (
-              <div className="mt-3 flex justify-center">
-                <button
-                  type="button"
-                  onClick={transitionToNightStories}
-                  className="inline-flex items-center gap-1 rounded-full border border-[#ffc65c]/40 bg-[#ffc65c]/14 px-3 py-1 text-[11px] font-semibold text-[#ffe094] transition hover:bg-[#ffc65c]/25"
-                >
-                  <Moon className="h-3 w-3" />
-                  <span>See It at Night</span>
-                  <ArrowRight className="h-3 w-3" />
-                </button>
-              </div>
-            ) : visibleDoors[0] ? (
-              <div className="mt-3 flex justify-center">
-                <button
-                  type="button"
-                  onClick={() => void useDoor(visibleDoors[0])}
-                  className="inline-flex items-center gap-1 rounded-full border border-[#ffc65c]/40 bg-[#ffc65c]/14 px-3 py-1 text-[11px] font-semibold text-[#ffe094] transition hover:bg-[#ffc65c]/25"
-                >
-                  <span>{visibleDoors[0].label}</span>
-                  <ArrowRight className="h-3 w-3" />
-                </button>
-              </div>
-            ) : null)}
+            {allExplored &&
+              nextSequentialSpot &&
+              (hasNightMode && !isNight && nightSpots.length > 0 ? (
+                <div className="mt-3 flex justify-center">
+                  <button
+                    type="button"
+                    onClick={transitionToNightStories}
+                    className="inline-flex items-center gap-1 rounded-full border border-[#ffc65c]/40 bg-[#ffc65c]/14 px-3 py-1 text-[11px] font-semibold text-[#ffe094] transition hover:bg-[#ffc65c]/25"
+                  >
+                    <Moon className="h-3 w-3" />
+                    <span>See It at Night</span>
+                    <ArrowRight className="h-3 w-3" />
+                  </button>
+                </div>
+              ) : visibleDoors[0] ? (
+                <div className="mt-3 flex justify-center">
+                  <button
+                    type="button"
+                    onClick={() => void useDoor(visibleDoors[0])}
+                    className="inline-flex items-center gap-1 rounded-full border border-[#ffc65c]/40 bg-[#ffc65c]/14 px-3 py-1 text-[11px] font-semibold text-[#ffe094] transition hover:bg-[#ffc65c]/25"
+                  >
+                    <span>{visibleDoors[0].label}</span>
+                    <ArrowRight className="h-3 w-3" />
+                  </button>
+                </div>
+              ) : null)}
           </div>
         </aside>
       )}
