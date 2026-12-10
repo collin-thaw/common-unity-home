@@ -196,9 +196,11 @@ export function LogosModal({
 
         <a
           className="cu-lcard-link"
-          href={networkUrl}
-          target="_blank"
-          rel="noopener noreferrer"
+          href={networkUrl.trim() || undefined}
+          target={networkUrl.trim() ? '_blank' : undefined}
+          rel={networkUrl.trim() ? 'noopener noreferrer' : undefined}
+          aria-disabled={!networkUrl.trim() || undefined}
+          onClick={!networkUrl.trim() ? (e) => e.preventDefault() : undefined}
         >
           See Places Like This on the Common Network
           <svg

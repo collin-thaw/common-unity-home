@@ -9,11 +9,12 @@ interface HeaderProps {
 
 export function Header({
   floating = false,
-  networkUrl = 'https://commonnetwork.netlify.app',
+  networkUrl = '',
 }: HeaderProps) {
   const { world, toggleWorld } = useVisualWorld();
   const location = useLocation();
   const isHearth = world === 'hearthlight';
+  const activeNetworkUrl = networkUrl.trim();
 
   if (floating) {
     return (
@@ -24,9 +25,11 @@ export function Header({
             className="pointer-events-auto flex items-center gap-2 sm:gap-2.5"
           >
             <a
-              href={networkUrl}
-              target="_blank"
-              rel="noopener noreferrer"
+              href={activeNetworkUrl || undefined}
+              target={activeNetworkUrl ? '_blank' : undefined}
+              rel={activeNetworkUrl ? 'noopener noreferrer' : undefined}
+              aria-disabled={!activeNetworkUrl || undefined}
+              onClick={!activeNetworkUrl ? (e) => e.preventDefault() : undefined}
               className="inline-flex items-center rounded-full border border-[#7cc8ee]/35 bg-[#0a0c18]/55 px-3.5 py-1.5 text-xs font-semibold tracking-wide text-[#7cc8ee] backdrop-blur-md transition hover:border-[#7cc8ee]/75 hover:bg-[#0a0c18]/75"
             >
               Common Network

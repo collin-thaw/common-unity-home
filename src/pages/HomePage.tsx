@@ -26,6 +26,7 @@ export function HomePage() {
 
   const logoi = data.logoi || [];
   const phoneDigits = data.comeIn.phone.replace(/\D/g, '').replace(/^1/, '');
+  const networkUrl = data.hero.primaryCtaUrl?.trim() || '';
   const networkWing = data.commonFund.networkWing;
   const fundWing = data.commonFund.fundWing;
   const structureModal = data.commonFund.structureModal;
@@ -92,9 +93,11 @@ export function HomePage() {
           <div className="cu-hero-ctas">
             <a
               className="cu-btn sky"
-              href={data.hero.primaryCtaUrl}
-              target="_blank"
-              rel="noopener noreferrer"
+              href={networkUrl || undefined}
+              target={networkUrl ? '_blank' : undefined}
+              rel={networkUrl ? 'noopener noreferrer' : undefined}
+              aria-disabled={!networkUrl || undefined}
+              onClick={!networkUrl ? (e) => e.preventDefault() : undefined}
             >
               <span>{data.hero.primaryCtaLabel}</span>
               <svg
@@ -370,9 +373,11 @@ export function HomePage() {
                     <div className="cu-way-actions">
                       <a
                         className="cu-btn sky small"
-                        href={data.hero.primaryCtaUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
+                        href={networkUrl || undefined}
+                        target={networkUrl ? '_blank' : undefined}
+                        rel={networkUrl ? 'noopener noreferrer' : undefined}
+                        aria-disabled={!networkUrl || undefined}
+                        onClick={!networkUrl ? (e) => e.preventDefault() : undefined}
                       >
                         <span>
                           {networkWing?.ctaLabel || data.hero.primaryCtaLabel}
@@ -547,9 +552,11 @@ export function HomePage() {
               />
               <nav aria-label="Common Unity">
                 <a
-                  href={data.hero.primaryCtaUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href={networkUrl || undefined}
+                  target={networkUrl ? '_blank' : undefined}
+                  rel={networkUrl ? 'noopener noreferrer' : undefined}
+                  aria-disabled={!networkUrl || undefined}
+                  onClick={!networkUrl ? (e) => e.preventDefault() : undefined}
                 >
                   Common Network
                 </a>
